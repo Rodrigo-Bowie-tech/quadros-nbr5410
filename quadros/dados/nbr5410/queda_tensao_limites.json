@@ -1,0 +1,23 @@
+{
+  "tabela": "Limites de queda de tensão",
+  "titulo": "Quedas de tensão máximas desde a origem da instalação",
+  "item_norma": "NBR 5410:2004, 6.2.7",
+  "natureza": "normativa",
+  "fonte": {"documento": "NBR5410_comentada.pdf", "paginas_pdf": [123], "origem": "transcrição manual"},
+  "unidade": "%",
+  "limite_total_por_origem": {
+    "A": {"descricao": "Terminais secundários do transformador MT/BT próprio", "limite": 7},
+    "B": {"descricao": "Terminais secundários do transformador da distribuidora, ponto de entrega ali", "limite": 7},
+    "C": {"descricao": "Ponto de entrega com fornecimento em tensão secundária de distribuição", "limite": 5},
+    "D": {"descricao": "Terminais de saída do grupo gerador próprio", "limite": 7}
+  },
+  "limite_circuito_terminal": 4,
+  "suplementacao_linhas_longas": {
+    "origens_aplicaveis": ["A", "B", "D"],
+    "comprimento_minimo_m": 100,
+    "acrescimo_pct_por_metro": 0.005,
+    "acrescimo_maximo_pct": 0.5,
+    "nota": "Nota 3 de 6.2.7.1. Só sobre o limite normativo, nunca sobre critério de projeto do usuário."
+  },
+  "notas": ["Quedas maiores admitidas na partida de equipamentos com corrente de partida elevada (6.2.7.3)."]
+}

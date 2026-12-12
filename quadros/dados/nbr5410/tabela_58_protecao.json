@@ -1,0 +1,66 @@
+{
+  "tabela": "Tabela 58",
+  "titulo": "Seção mínima do condutor de proteção",
+  "item_norma": "NBR 5410:2004, 6.4.3.1.3",
+  "natureza": "normativa",
+  "fonte": {
+    "planilha": "rev12, aba 'TERRA'",
+    "conferencia": "NBR5410_comentada.pdf, página [158]"
+  },
+  "regra": [
+    {
+      "fase_ate_mm2": 16,
+      "pe": "igual_a_fase"
+    },
+    {
+      "fase_ate_mm2": 35,
+      "pe_mm2": 16
+    },
+    {
+      "fase_acima_de_mm2": 35,
+      "pe": "metade_da_fase"
+    }
+  ],
+  "arredondamento": "6.4.3.1.3: quando a tabela conduzir a seção não padronizada, escolhe-se a seção padronizada mais próxima. Empate → seção maior (conservador).",
+  "minimo_fora_do_conduto_mm2": {
+    "com_protecao_mecanica": 2.5,
+    "sem_protecao_mecanica": 4
+  },
+  "item_minimo_fora_do_conduto": "NBR 5410:2004, 6.4.3.1.4",
+  "validade": "Válida apenas se o PE for do mesmo metal das fases (6.4.3.1.3).",
+  "pe_por_fase_mm2": {
+    "0.5": 0.5,
+    "0.75": 0.75,
+    "1": 1,
+    "1.5": 1.5,
+    "2.5": 2.5,
+    "4": 4,
+    "6": 6,
+    "10": 10,
+    "16": 16,
+    "25": 16,
+    "35": 16,
+    "50": 25,
+    "70": 35,
+    "95": 50,
+    "120": 70,
+    "150": 70,
+    "185": 95,
+    "240": 120,
+    "300": 150,
+    "400": 185,
+    "500": 240,
+    "630": 300,
+    "800": 400,
+    "1000": 500
+  },
+  "empates": [
+    {
+      "fase_mm2": "120",
+      "metade": 60,
+      "adotado": 70
+    }
+  ],
+  "alternativa": "Cálculo pela equação adiabática (6.4.3.1.2) — ver curto_circuito.json",
+  "correcoes": []
+}

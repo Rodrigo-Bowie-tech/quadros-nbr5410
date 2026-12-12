@@ -1,0 +1,15 @@
+{
+  "tabela": "Tabela 35",
+  "titulo": "Temperaturas características dos condutores",
+  "item_norma": "NBR 5410:2004, 6.2.5.2",
+  "natureza": "normativa",
+  "fonte": {"documento": "NBR5410_comentada.pdf", "paginas_pdf": [108], "origem": "transcrição manual"},
+  "unidade": "°C",
+  "valores": {
+    "PVC_ate_300": {"servico_continuo": 70, "sobrecarga": 100, "curto_circuito": 160},
+    "PVC_acima_300": {"servico_continuo": 70, "sobrecarga": 100, "curto_circuito": 140},
+    "EPR": {"servico_continuo": 90, "sobrecarga": 130, "curto_circuito": 250},
+    "XLPE": {"servico_continuo": 90, "sobrecarga": 130, "curto_circuito": 250}
+  },
+  "limite_secao_pvc_mm2": 300
+}

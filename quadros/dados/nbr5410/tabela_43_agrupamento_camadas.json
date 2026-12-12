@@ -1,0 +1,17 @@
+{
+  "tabela": "Tabela 43",
+  "titulo": "Fatores de correção para agrupamentos em mais de uma camada — métodos C, E e F",
+  "item_norma": "NBR 5410:2004, 6.2.5.5",
+  "natureza": "normativa",
+  "fonte": {"documento": "NBR5410_comentada.pdf", "paginas_pdf": [117], "origem": "transcrição manual"},
+  "faixas_circuitos_por_camada": ["2", "3", "4 ou 5", "6 a 8", "9 e mais"],
+  "faixas_camadas": ["2", "3", "4 ou 5", "6 a 8", "9 e mais"],
+  "valores": {
+    "2": [0.68, 0.62, 0.60, 0.58, 0.56],
+    "3": [0.62, 0.57, 0.55, 0.53, 0.51],
+    "4 ou 5": [0.60, 0.55, 0.52, 0.51, 0.49],
+    "6 a 8": [0.58, 0.53, 0.51, 0.49, 0.48],
+    "9 e mais": [0.56, 0.51, 0.49, 0.48, 0.46]
+  },
+  "notas": ["Chave = quantidade de camadas; lista = quantidade de circuitos trifásicos ou cabos multipolares por camada."]
+}

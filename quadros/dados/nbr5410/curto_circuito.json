@@ -1,0 +1,48 @@
+{
+  "tabela": "Tabelas 30, 53, 54 e 55 + constantes da IEC 60949",
+  "titulo": "Solicitação térmica em curto-circuito (equação adiabática)",
+  "item_norma": "NBR 5410:2004, 5.3.5.5.2 e 6.4.3.1.2",
+  "natureza": "normativa",
+  "fonte": {
+    "documento": "NBR5410_comentada.pdf",
+    "paginas_pdf": [76, 156, 157],
+    "origem": "transcrição manual; K e beta conforme IEC 60949 (Anexo A do roteiro, A.7.1)"
+  },
+  "equacao": "I² t = K² s² ln[(θf + β)/(θi + β)]  →  k = K √ln[(θf + β)/(θi + β)]",
+  "constantes_material": {
+    "cobre": {"K": 226, "beta_c": 234.5},
+    "aluminio": {"K": 148, "beta_c": 228}
+  },
+  "temperaturas_c": {
+    "PVC_ate_300": {"inicial_fase": 70, "final": 160},
+    "PVC_acima_300": {"inicial_fase": 70, "final": 140},
+    "EPR/XLPE": {"inicial_fase": 90, "final": 250},
+    "pe_isolado_nao_enfeixado_inicial": 30,
+    "pe_nu_em_contato_com_cobertura_inicial": 30,
+    "pe_nu_cobertura_pvc_final": 200
+  },
+  "tempo_maximo_s": 5,
+  "k_tabelado": {
+    "tabela_30_fase": {
+      "cobre": {"PVC_ate_300": 115, "PVC_acima_300": 103, "EPR/XLPE": 143},
+      "aluminio": {"PVC_ate_300": 76, "PVC_acima_300": 68, "EPR/XLPE": 94}
+    },
+    "tabela_53_pe_isolado_nao_enfeixado": {
+      "cobre": {"PVC_ate_300": 143, "PVC_acima_300": 133, "EPR/XLPE": 176},
+      "aluminio": {"PVC_ate_300": 95, "PVC_acima_300": 88, "EPR/XLPE": 116}
+    },
+    "tabela_54_pe_nu_em_contato_com_cobertura": {
+      "cobre": {"PVC": 159, "polietileno": 138},
+      "aluminio": {"PVC": 105, "polietileno": 91}
+    },
+    "tabela_55_pe_veia_ou_enfeixado": {
+      "cobre": {"PVC_ate_300": 115, "PVC_acima_300": 103, "EPR/XLPE": 143},
+      "aluminio": {"PVC_ate_300": 76, "PVC_acima_300": 68, "EPR/XLPE": 94}
+    }
+  },
+  "notas": [
+    "O programa calcula k pela equação com K e β (Anexo A, A.7.2); os k tabelados servem para conferência.",
+    "Valores de k para seções < 10 mm² e curtos > 5 s não são normalizados (nota 1 da Tabela 30).",
+    "PE: seção não padronizada → padronizada imediatamente superior (6.4.3.1.2)."
+  ]
+}

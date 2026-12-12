@@ -1,0 +1,24 @@
+{
+  "tabela": "Regras de eletrodutos",
+  "titulo": "Taxa de ocupação, trechos contínuos e curvas",
+  "item_norma": "NBR 5410:2004, 6.2.11.1.6 e 6.2.11.1.7",
+  "natureza": "normativa",
+  "fonte": {"documento": "NBR5410_comentada.pdf", "paginas_pdf": [128, 129], "origem": "transcrição manual"},
+  "taxa_ocupacao_maxima_pct": {"1": 53, "2": 31, "3_ou_mais": 40},
+  "trecho_continuo_max_m": {"interno": 15, "externo": 30},
+  "reducao_por_curva_90_m": 3,
+  "curvas_90_max_por_trecho": 3,
+  "deflexao_max_curva_graus": 90,
+  "trecho_acrescimo_por_tamanho_m": 6,
+  "raio_minimo_curvatura": {
+    "multiplo_diametro_externo": 12,
+    "aplicacao": "cabo unipolar com isolação XLPE/EPR",
+    "natureza": "criterio_de_projeto",
+    "fonte": "Roteiro 6.9 (valor usual de catálogo; confirmar com o fabricante)"
+  },
+  "aumento_trecho": "Nota de 6.2.11.1.6: cada 6 m (ou fração) além do máximo exige eletroduto um tamanho nominal acima.",
+  "notas": [
+    "Ocupação calculada pelo diâmetro externo dos condutores e pela área útil (interna) do eletroduto.",
+    "O roteiro cita só o limite de 15 m; a norma admite 30 m em áreas externas às edificações."
+  ]
+}

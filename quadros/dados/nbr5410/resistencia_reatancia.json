@@ -1,0 +1,42 @@
+{
+  "tabela": "Resistência e reatância de condutores de cobre",
+  "titulo": "R_cc a 20 °C (classe 2) e reatância indutiva padrão",
+  "item_norma": "NBR NM 280 / IEC 60228 (resistência); NBR 5410:2004, 6.2.7 (uso na queda de tensão)",
+  "natureza": "normativa",
+  "fonte": {
+    "documento": "Roteiro, seção 5.6; Anexo A, A.3 e A.4",
+    "origem": "valores de R_cc,20 da IEC 60228 classe 2 (cobre não estanhado); X_L padrão conforme roteiro, substituível por catálogo"
+  },
+  "frequencia_hz": 60,
+  "resistividade_cobre_20c_ohm_mm2_m": 0.017241,
+  "alfa_cobre_20c": 0.00393,
+  "temperatura_referencia_c": 20,
+  "r_cc_20_ohm_km": {
+    "1.5": 12.1, "2.5": 7.41, "4": 4.61, "6": 3.08, "10": 1.83, "16": 1.15, "25": 0.727,
+    "35": 0.524, "50": 0.387, "70": 0.268, "95": 0.193, "120": 0.153, "150": 0.124,
+    "185": 0.0991, "240": 0.0754, "300": 0.0601, "400": 0.0470, "500": 0.0366, "630": 0.0283
+  },
+  "reatancia_padrao_ohm_km": {
+    "trifolio_em_eletroduto": 0.10,
+    "cabo_multipolar": 0.08,
+    "unipolares_justapostos_plano": 0.13,
+    "unipolares_espacados_1_diametro": 0.17
+  },
+  "indutancia": {
+    "interna_mh_km": 0.05,
+    "coeficiente_log_mh_km": 0.2,
+    "formula": "L = 0,05 + 0,2 ln(DMG/r) [mH/km]; X_L = 2π f L × 10⁻³ [Ω/km]",
+    "fator_dmg_plano_espacado": 1.2599
+  },
+  "efeito_pelicular_proximidade": {
+    "norma": "IEC 60287-1-1",
+    "ks_redondo_encordoado": 1.0,
+    "kp_redondo_encordoado": 1.0,
+    "secao_a_partir_da_qual_considerar_mm2": 240,
+    "nota": "Até 185 mm² a diferença R_cc(θ) × R_ca é menor que a dispersão de fabricação (Anexo A, A.3.5)."
+  },
+  "notas": [
+    "Não usar ρ/s: o condutor encordoado tem resistência 5 a 8% maior (Anexo A, A.3.1).",
+    "Sem valores para 0,5 / 0,75 / 1 / 800 / 1000 mm²: fora das seções comerciais do programa."
+  ]
+}

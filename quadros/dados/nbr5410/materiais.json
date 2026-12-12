@@ -1,0 +1,13 @@
+{
+  "tabela": "Materiais",
+  "titulo": "Dados para a lista de materiais",
+  "item_norma": "—",
+  "natureza": "criterio_de_projeto",
+  "fonte": {"documento": "propriedade física do cobre e Tabela 33 da NBR 5410:2004 (métodos de instalação)"},
+  "densidade_cobre_kg_por_mm2_m": 0.00889,
+  "nota_densidade": "8,89 g/cm³ (cobre recozido): massa = seção (mm²) × comprimento (m) × 0,00889 kg",
+  "metodos_em_conduto": ["A1", "A2", "B1", "B2", "D"],
+  "nota_metodos": "A1/A2/B1/B2: eletroduto embutido ou aparente; D: eletroduto enterrado (exceto cabo diretamente enterrado).",
+  "catalogo_eletroduto_vale_para": "450/750V",
+  "nota_catalogo_eletroduto": "A tabela 'FIOS POR TUBO' da planilha é de cabos Noflam BWF 750 V: não serve para cabos 0,6/1 kV, que têm Ø maior."
+}

@@ -1,0 +1,16 @@
+{
+  "tabela": "Tabela 44",
+  "titulo": "Fatores de agrupamento para linhas com cabos diretamente enterrados",
+  "item_norma": "NBR 5410:2004, 6.2.5.5",
+  "natureza": "normativa",
+  "fonte": {"documento": "NBR5410_comentada.pdf", "paginas_pdf": [117], "origem": "transcrição manual"},
+  "distancias": ["nula", "um_diametro", "0.125", "0.25", "0.5"],
+  "valores": {
+    "2": [0.75, 0.80, 0.85, 0.90, 0.90],
+    "3": [0.65, 0.70, 0.75, 0.80, 0.85],
+    "4": [0.60, 0.60, 0.70, 0.75, 0.80],
+    "5": [0.55, 0.55, 0.65, 0.70, 0.80],
+    "6": [0.50, 0.55, 0.60, 0.70, 0.80]
+  },
+  "notas": ["Válidos para profundidade de 0,7 m e resistividade térmica do solo de 2,5 K.m/W; erro de até ±10%."]
+}

@@ -1,0 +1,36 @@
+{
+  "tabela": "Características convencionais dos dispositivos de proteção",
+  "titulo": "Corrente convencional de atuação (I2) e faixas de disparo magnético",
+  "item_norma": "NBR 5410:2004, 5.3.4 (uso); valores das normas dos dispositivos",
+  "natureza": "normativa",
+  "fonte": {
+    "documento": "Roteiro 6.6 e Anexo A, A.9 e A.7.4",
+    "origem": "NBR NM 60898, NBR IEC 60947-2 e NBR IEC 60269-1 (fusível gG)"
+  },
+  "dispositivos": {
+    "disjuntor_nbr_nm_60898": {
+      "descricao": "Disjuntor termomagnético (minidisjuntor) — NBR NM 60898",
+      "i2_sobre_in": 1.45,
+      "curvas_disparo_magnetico": {"B": [3, 5], "C": [5, 10], "D": [10, 20]}
+    },
+    "disjuntor_iec_60947_2": {
+      "descricao": "Disjuntor em caixa moldada — NBR IEC 60947-2",
+      "i2_sobre_in": 1.30,
+      "curvas_disparo_magnetico": null,
+      "nota": "Disparo magnético ajustável: informar o ajuste (múltiplo de In ou Ir) no circuito."
+    },
+    "fusivel_gg": {
+      "descricao": "Fusível gG — NBR IEC 60269-1",
+      "i2_sobre_in_por_faixa": [
+        {"in_ate_a": 4, "inclusivo": true, "i2_sobre_in": 2.1, "nota": "In ≤ 4 A"},
+        {"in_ate_a": 16, "inclusivo": false, "i2_sobre_in": 1.9, "nota": "4 A < In < 16 A"},
+        {"in_ate_a": null, "inclusivo": true, "i2_sobre_in": 1.6, "nota": "In ≥ 16 A"}
+      ],
+      "serie_nominal_a": [2, 4, 6, 8, 10, 12, 16, 20, 25, 32, 40, 50, 63, 80, 100, 125, 160, 200, 250, 315,
+                          400, 500, 630, 800, 1000, 1250],
+      "fonte_serie": "valores preferenciais da NBR IEC 60269-1; confirmar com o catálogo do fabricante",
+      "nota": "O roteiro adota 1,60 para todo fusível gG; esse valor vale para In ≥ 16 A."
+    }
+  },
+  "condicao_sobrecarga": {"fator_iz": 1.45, "item": "NBR 5410:2004, 5.3.4.1"}
+}

@@ -1,0 +1,193 @@
+{
+  "tabela": "Tabela 42",
+  "titulo": "Fatores de correção para agrupamento em feixe ou em camada única",
+  "item_norma": "NBR 5410:2004, 6.2.5.5",
+  "natureza": "normativa",
+  "fonte": {
+    "planilha": "rev12, aba 'AGRUPAMENTO'",
+    "conferencia": "NBR5410_comentada.pdf, página [116]"
+  },
+  "faixas": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9 a 11",
+    "12 a 15",
+    "16 a 19",
+    ">=20"
+  ],
+  "metodos_aplicaveis": {
+    "1": "A a F",
+    "2": "C",
+    "3": "C",
+    "4": "E e F",
+    "5": "E e F"
+  },
+  "valores": {
+    "1": {
+      "forma": "Em feixe: ao ar livre ou sobre superfície; embutidos; em conduto fechado (métodos A a F)",
+      "fatores": [
+        1.0,
+        0.8,
+        0.7,
+        0.65,
+        0.6,
+        0.57,
+        0.54,
+        0.52,
+        0.5,
+        0.45,
+        0.41,
+        0.38
+      ]
+    },
+    "2": {
+      "forma": "Camada única sobre parede, piso, ou em bandeja não perfurada ou prateleira (método C)",
+      "fatores": [
+        1.0,
+        0.85,
+        0.79,
+        0.75,
+        0.73,
+        0.72,
+        0.72,
+        0.71,
+        0.7,
+        0.7,
+        0.7,
+        0.7
+      ]
+    },
+    "3": {
+      "forma": "Camada única no teto (método C)",
+      "fatores": [
+        0.95,
+        0.81,
+        0.72,
+        0.68,
+        0.66,
+        0.64,
+        0.63,
+        0.62,
+        0.61,
+        0.61,
+        0.61,
+        0.61
+      ]
+    },
+    "4": {
+      "forma": "Camada única em bandeja perfurada (métodos E e F)",
+      "fatores": [
+        1.0,
+        0.88,
+        0.82,
+        0.77,
+        0.75,
+        0.73,
+        0.73,
+        0.72,
+        0.72,
+        0.72,
+        0.72,
+        0.72
+      ]
+    },
+    "5": {
+      "forma": "Camada única sobre leito, suporte etc. (métodos E e F)",
+      "fatores": [
+        1.0,
+        0.87,
+        0.82,
+        0.8,
+        0.8,
+        0.79,
+        0.79,
+        0.78,
+        0.78,
+        0.78,
+        0.78,
+        0.78
+      ]
+    }
+  },
+  "correcoes": [],
+  "extrapolacoes": [
+    {
+      "referencia": "2",
+      "faixa": "12 a 15",
+      "planilha": 0.7,
+      "adotado": 0.7
+    },
+    {
+      "referencia": "2",
+      "faixa": "16 a 19",
+      "planilha": 0.7,
+      "adotado": 0.7
+    },
+    {
+      "referencia": "2",
+      "faixa": ">=20",
+      "planilha": 0.7,
+      "adotado": 0.7
+    },
+    {
+      "referencia": "3",
+      "faixa": "12 a 15",
+      "planilha": 0.61,
+      "adotado": 0.61
+    },
+    {
+      "referencia": "3",
+      "faixa": "16 a 19",
+      "planilha": 0.61,
+      "adotado": 0.61
+    },
+    {
+      "referencia": "3",
+      "faixa": ">=20",
+      "planilha": 0.61,
+      "adotado": 0.61
+    },
+    {
+      "referencia": "4",
+      "faixa": "12 a 15",
+      "planilha": 0.72,
+      "adotado": 0.72
+    },
+    {
+      "referencia": "4",
+      "faixa": "16 a 19",
+      "planilha": 0.72,
+      "adotado": 0.72
+    },
+    {
+      "referencia": "4",
+      "faixa": ">=20",
+      "planilha": 0.72,
+      "adotado": 0.72
+    },
+    {
+      "referencia": "5",
+      "faixa": "12 a 15",
+      "planilha": 0.78,
+      "adotado": 0.78
+    },
+    {
+      "referencia": "5",
+      "faixa": "16 a 19",
+      "planilha": 0.78,
+      "adotado": 0.78
+    },
+    {
+      "referencia": "5",
+      "faixa": ">=20",
+      "planilha": 0.78,
+      "adotado": 0.78
+    }
+  ]
+}

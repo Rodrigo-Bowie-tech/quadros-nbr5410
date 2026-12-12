@@ -1,0 +1,130 @@
+{
+  "tabela": "Série de disjuntores",
+  "titulo": "Correntes nominais disponíveis",
+  "item_norma": "NBR NM 60898 / NBR IEC 60947-2",
+  "natureza": "catalogo",
+  "fonte": {
+    "planilha": "rev12, aba 'DISJUNTORES'"
+  },
+  "unidade": "A",
+  "serie": [
+    {
+      "nominal_a": 6,
+      "tipo": "disjuntor_nbr_nm_60898"
+    },
+    {
+      "nominal_a": 10,
+      "tipo": "disjuntor_nbr_nm_60898"
+    },
+    {
+      "nominal_a": 13,
+      "tipo": "disjuntor_nbr_nm_60898"
+    },
+    {
+      "nominal_a": 16,
+      "tipo": "disjuntor_nbr_nm_60898"
+    },
+    {
+      "nominal_a": 20,
+      "tipo": "disjuntor_nbr_nm_60898"
+    },
+    {
+      "nominal_a": 25,
+      "tipo": "disjuntor_nbr_nm_60898"
+    },
+    {
+      "nominal_a": 32,
+      "tipo": "disjuntor_nbr_nm_60898"
+    },
+    {
+      "nominal_a": 40,
+      "tipo": "disjuntor_nbr_nm_60898"
+    },
+    {
+      "nominal_a": 50,
+      "tipo": "disjuntor_nbr_nm_60898"
+    },
+    {
+      "nominal_a": 63,
+      "tipo": "disjuntor_nbr_nm_60898"
+    },
+    {
+      "nominal_a": 80,
+      "tipo": "disjuntor_nbr_nm_60898"
+    },
+    {
+      "nominal_a": 100,
+      "tipo": "disjuntor_nbr_nm_60898"
+    },
+    {
+      "nominal_a": 125,
+      "tipo": "disjuntor_nbr_nm_60898"
+    },
+    {
+      "nominal_a": 150,
+      "tipo": "disjuntor_iec_60947_2"
+    },
+    {
+      "nominal_a": 175,
+      "tipo": "disjuntor_iec_60947_2"
+    },
+    {
+      "nominal_a": 200,
+      "tipo": "disjuntor_iec_60947_2"
+    },
+    {
+      "nominal_a": 225,
+      "tipo": "disjuntor_iec_60947_2"
+    },
+    {
+      "nominal_a": 250,
+      "tipo": "disjuntor_iec_60947_2"
+    },
+    {
+      "nominal_a": 300,
+      "tipo": "disjuntor_iec_60947_2"
+    },
+    {
+      "nominal_a": 350,
+      "tipo": "disjuntor_iec_60947_2"
+    },
+    {
+      "nominal_a": 400,
+      "tipo": "disjuntor_iec_60947_2"
+    },
+    {
+      "nominal_a": 450,
+      "tipo": "disjuntor_iec_60947_2"
+    },
+    {
+      "nominal_a": 500,
+      "tipo": "disjuntor_iec_60947_2"
+    },
+    {
+      "nominal_a": 600,
+      "tipo": "disjuntor_iec_60947_2"
+    },
+    {
+      "nominal_a": 800,
+      "tipo": "disjuntor_iec_60947_2"
+    },
+    {
+      "nominal_a": 1000,
+      "tipo": "disjuntor_iec_60947_2"
+    },
+    {
+      "nominal_a": 1200,
+      "tipo": "disjuntor_iec_60947_2"
+    },
+    {
+      "nominal_a": 1600,
+      "tipo": "disjuntor_iec_60947_2"
+    },
+    {
+      "nominal_a": 2000,
+      "tipo": "disjuntor_iec_60947_2"
+    }
+  ],
+  "parametros_dos_dispositivos": "ver dispositivos_protecao.json",
+  "criterio_planilha_nao_adotado": "disjuntor geral com I_n ≥ 1,25 × I_b (coluna LIM. INFERIOR)"
+}

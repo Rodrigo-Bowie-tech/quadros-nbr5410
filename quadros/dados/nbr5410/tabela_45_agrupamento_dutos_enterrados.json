@@ -1,0 +1,27 @@
+{
+  "tabela": "Tabela 45",
+  "titulo": "Fatores de agrupamento para linhas em eletrodutos enterrados",
+  "item_norma": "NBR 5410:2004, 6.2.5.5",
+  "natureza": "normativa",
+  "fonte": {"documento": "NBR5410_comentada.pdf", "paginas_pdf": [118], "origem": "transcrição manual"},
+  "espacamentos_m": ["nulo", "0.25", "0.5", "1.0"],
+  "multipolares_um_cabo_por_duto": {
+    "2": [0.85, 0.90, 0.95, 0.95],
+    "3": [0.75, 0.85, 0.90, 0.95],
+    "4": [0.70, 0.80, 0.85, 0.90],
+    "5": [0.65, 0.80, 0.85, 0.90],
+    "6": [0.60, 0.80, 0.80, 0.80]
+  },
+  "unipolares_um_condutor_por_duto": {
+    "2": [0.80, 0.90, 0.90, 0.95],
+    "3": [0.70, 0.80, 0.85, 0.90],
+    "4": [0.65, 0.75, 0.80, 0.90],
+    "5": [0.60, 0.70, 0.80, 0.90],
+    "6": [0.60, 0.70, 0.80, 0.90]
+  },
+  "notas": [
+    "Válidos para profundidade de 0,7 m e resistividade térmica do solo de 2,5 K.m/W; erro de até ±10%.",
+    "Não existe nas planilhas: criada a partir da norma (roteiro 5.5 traz só a parte de unipolares).",
+    "Unipolares: número de circuitos = grupos de dois ou três condutores."
+  ]
+}

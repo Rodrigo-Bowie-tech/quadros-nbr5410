@@ -1,0 +1,15 @@
+{
+  "tabela": "Tabela 41",
+  "titulo": "Fatores de correção para linhas subterrâneas em solo com resistividade térmica diferente de 2,5 K.m/W",
+  "item_norma": "NBR 5410:2004, 6.2.5.4",
+  "natureza": "normativa",
+  "fonte": {"documento": "NBR5410_comentada.pdf", "paginas_pdf": [115], "origem": "transcrição manual"},
+  "resistividade_referencia_kmw": 2.5,
+  "valores": {"1": 1.18, "1.5": 1.10, "2": 1.05, "2.5": 1.00, "3": 0.96},
+  "notas": [
+    "Valor 2,5 K.m/W = 1,00 por definição (referência das Tabelas 36 e 37).",
+    "Fatores médios, dispersão geralmente inferior a 5%.",
+    "Aplicáveis a cabos em eletrodutos enterrados até 0,8 m de profundidade.",
+    "Para cabos diretamente enterrados com resistividade < 2,5 K.m/W os fatores são maiores (NBR 11301)."
+  ]
+}

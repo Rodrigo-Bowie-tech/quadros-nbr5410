@@ -1,0 +1,181 @@
+{
+  "aba": "DISJUNTORES",
+  "intervalo": "A1:D30",
+  "itens": [
+    {
+      "tipo_planilha": "MINI-DISJUNTOR",
+      "limite_inferior_a": 0,
+      "nominal_a": 6,
+      "oitenta_pct_a": 4.8
+    },
+    {
+      "tipo_planilha": "MINI-DISJUNTOR",
+      "limite_inferior_a": 4.8,
+      "nominal_a": 10,
+      "oitenta_pct_a": 8
+    },
+    {
+      "tipo_planilha": "MINI-DISJUNTOR",
+      "limite_inferior_a": 8,
+      "nominal_a": 13,
+      "oitenta_pct_a": 10.4
+    },
+    {
+      "tipo_planilha": "MINI-DISJUNTOR",
+      "limite_inferior_a": 10.4,
+      "nominal_a": 16,
+      "oitenta_pct_a": 12.8
+    },
+    {
+      "tipo_planilha": "MINI-DISJUNTOR",
+      "limite_inferior_a": 12.8,
+      "nominal_a": 20,
+      "oitenta_pct_a": 16
+    },
+    {
+      "tipo_planilha": "MINI-DISJUNTOR",
+      "limite_inferior_a": 16,
+      "nominal_a": 25,
+      "oitenta_pct_a": 20
+    },
+    {
+      "tipo_planilha": "MINI-DISJUNTOR",
+      "limite_inferior_a": 20,
+      "nominal_a": 32,
+      "oitenta_pct_a": 25.6
+    },
+    {
+      "tipo_planilha": "MINI-DISJUNTOR",
+      "limite_inferior_a": 25.6,
+      "nominal_a": 40,
+      "oitenta_pct_a": 32
+    },
+    {
+      "tipo_planilha": "MINI-DISJUNTOR",
+      "limite_inferior_a": 32,
+      "nominal_a": 50,
+      "oitenta_pct_a": 40
+    },
+    {
+      "tipo_planilha": "MINI-DISJUNTOR",
+      "limite_inferior_a": 40,
+      "nominal_a": 63,
+      "oitenta_pct_a": 50.4
+    },
+    {
+      "tipo_planilha": "MINI-DISJUNTOR",
+      "limite_inferior_a": 50.4,
+      "nominal_a": 80,
+      "oitenta_pct_a": 64
+    },
+    {
+      "tipo_planilha": "MINI-DISJUNTOR",
+      "limite_inferior_a": 64,
+      "nominal_a": 100,
+      "oitenta_pct_a": 80
+    },
+    {
+      "tipo_planilha": "MINI-DISJUNTOR",
+      "limite_inferior_a": 80,
+      "nominal_a": 125,
+      "oitenta_pct_a": 100
+    },
+    {
+      "tipo_planilha": "CAIXA MOLDADA",
+      "limite_inferior_a": 100,
+      "nominal_a": 150,
+      "oitenta_pct_a": 120
+    },
+    {
+      "tipo_planilha": "CAIXA MOLDADA",
+      "limite_inferior_a": 120,
+      "nominal_a": 175,
+      "oitenta_pct_a": 140
+    },
+    {
+      "tipo_planilha": "CAIXA MOLDADA",
+      "limite_inferior_a": 140,
+      "nominal_a": 200,
+      "oitenta_pct_a": 160
+    },
+    {
+      "tipo_planilha": "CAIXA MOLDADA",
+      "limite_inferior_a": 160,
+      "nominal_a": 225,
+      "oitenta_pct_a": 180
+    },
+    {
+      "tipo_planilha": "CAIXA MOLDADA",
+      "limite_inferior_a": 180,
+      "nominal_a": 250,
+      "oitenta_pct_a": 200
+    },
+    {
+      "tipo_planilha": "CAIXA MOLDADA",
+      "limite_inferior_a": 200,
+      "nominal_a": 300,
+      "oitenta_pct_a": 240
+    },
+    {
+      "tipo_planilha": "CAIXA MOLDADA",
+      "limite_inferior_a": 240,
+      "nominal_a": 350,
+      "oitenta_pct_a": 280
+    },
+    {
+      "tipo_planilha": "CAIXA MOLDADA",
+      "limite_inferior_a": 280,
+      "nominal_a": 400,
+      "oitenta_pct_a": 320
+    },
+    {
+      "tipo_planilha": "CAIXA MOLDADA",
+      "limite_inferior_a": 320,
+      "nominal_a": 450,
+      "oitenta_pct_a": 360
+    },
+    {
+      "tipo_planilha": "CAIXA MOLDADA",
+      "limite_inferior_a": 360,
+      "nominal_a": 500,
+      "oitenta_pct_a": 400
+    },
+    {
+      "tipo_planilha": "CAIXA MOLDADA",
+      "limite_inferior_a": 400,
+      "nominal_a": 600,
+      "oitenta_pct_a": 480
+    },
+    {
+      "tipo_planilha": "CAIXA MOLDADA",
+      "limite_inferior_a": 480,
+      "nominal_a": 800,
+      "oitenta_pct_a": 640
+    },
+    {
+      "tipo_planilha": "CAIXA MOLDADA",
+      "limite_inferior_a": 640,
+      "nominal_a": 1000,
+      "oitenta_pct_a": 800
+    },
+    {
+      "tipo_planilha": "CAIXA MOLDADA",
+      "limite_inferior_a": 800,
+      "nominal_a": 1200,
+      "oitenta_pct_a": 960
+    },
+    {
+      "tipo_planilha": "CAIXA MOLDADA",
+      "limite_inferior_a": 960,
+      "nominal_a": 1600,
+      "oitenta_pct_a": 1280
+    },
+    {
+      "tipo_planilha": "CAIXA MOLDADA",
+      "limite_inferior_a": 1280,
+      "nominal_a": 2000,
+      "oitenta_pct_a": 1600
+    }
+  ],
+  "planilha_sha256": "e689ba6d1d8a52ca5c3e205b08c9bb1ed253e1fa2bc8c97c549b557206b186f1"
+}

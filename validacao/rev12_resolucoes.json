@@ -1,0 +1,14 @@
+{
+  "_sobre": "Resoluções explícitas usadas na validação contra a rev12. Só o que a planilha não diz ou diz de forma incoerente; nada aqui altera um dado que a planilha traz.",
+  "projeto": {
+    "nome": "Validação — QUADRO DE CARGA rev12",
+    "origem_instalacao": "A",
+    "_origem_instalacao": "A planilha não informa a origem. 'A' (transformador próprio) dá o limite total de 7% de 6.2.7.1, o mesmo número que a planilha usa como queda admissível do circuito 1."
+  },
+  "circuitos": {
+    "1": {
+      "linha_subterranea": false,
+      "_linha_subterranea": "A planilha marca SUBTERRÂNEA com o método B1. Mantido o método (é com a coluna B1-3 que a própria planilha procura a seção); a linha passa a ser não subterrânea e os 20 °C passam a ser temperatura do ar."
+    }
+  }
+}

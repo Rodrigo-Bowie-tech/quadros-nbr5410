@@ -1,0 +1,33 @@
+{
+  "tabela": "Tabela 47",
+  "titulo": "Seção mínima dos condutores",
+  "item_norma": "NBR 5410:2004, 6.2.6.1.1",
+  "natureza": "normativa",
+  "fonte": {"documento": "NBR5410_comentada.pdf", "paginas_pdf": [121], "origem": "transcrição manual"},
+  "unidade": "mm²",
+  "instalacoes_fixas_condutores_isolados": {
+    "iluminacao": {"cobre": 1.5, "aluminio": 16},
+    "forca": {"cobre": 2.5, "aluminio": 16},
+    "sinalizacao_controle": {"cobre": 0.5}
+  },
+  "instalacoes_fixas_condutores_nus": {
+    "forca": {"cobre": 10, "aluminio": 16},
+    "sinalizacao_controle": {"cobre": 4}
+  },
+  "linhas_flexiveis": {"qualquer_outra_aplicacao": {"cobre": 0.75}, "extrabaixa_tensao_especial": {"cobre": 0.75}},
+  "classificacao_tipo_carga": {
+    "iluminacao": "iluminacao",
+    "tug": "forca",
+    "tue": "forca",
+    "ar_condicionado": "forca",
+    "motor": "forca",
+    "quadro": "forca",
+    "reserva": "forca"
+  },
+  "notas": [
+    "Seções mínimas ditadas por razões mecânicas.",
+    "Circuitos de tomadas de corrente são circuitos de força (nota 2).",
+    "Sinalização/controle de equipamentos eletrônicos: admitido 0,1 mm² (nota 3).",
+    "Circuito com cargas de iluminação e de força é classificado como força (critério do programa: o mais exigente)."
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "tabela": "Tabela 25",
+  "titulo": "Tempos de seccionamento máximos no esquema TN",
+  "item_norma": "NBR 5410:2004, 5.1.2.2.4.2 d)",
+  "natureza": "normativa",
+  "fonte": {"documento": "NBR5410_comentada.pdf", "paginas_pdf": [47], "origem": "transcrição manual"},
+  "unidade": "s",
+  "valores": [
+    {"uo_v": [115, 120, 127], "situacao_1": 0.8, "situacao_2": 0.35},
+    {"uo_v": [220], "situacao_1": 0.4, "situacao_2": 0.20},
+    {"uo_v": [254], "situacao_1": 0.4, "situacao_2": 0.20},
+    {"uo_v": [277], "situacao_1": 0.4, "situacao_2": 0.20},
+    {"uo_v": [400], "situacao_1": 0.2, "situacao_2": 0.05}
+  ],
+  "circuitos_de_distribuicao_s": 5,
+  "metodo_convencional": {
+    "fracao_uo": 0.8,
+    "natureza": "criterio_de_projeto",
+    "fonte": "Anexo A, A.8: sem a impedância da fonte, admite-se que o trecho a montante consome 20% da tensão"
+  },
+  "notas": [
+    "Uo é a tensão nominal fase-neutro, valor eficaz.",
+    "Situações 1 e 2 definidas no anexo C da norma.",
+    "Admite-se até 5 s nos casos da alínea c) de 5.1.2.2.4.1 (circuitos de distribuição)."
+  ]
+}

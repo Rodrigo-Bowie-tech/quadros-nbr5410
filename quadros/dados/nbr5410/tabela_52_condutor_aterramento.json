@@ -1,0 +1,14 @@
+{
+  "tabela": "Tabela 52",
+  "titulo": "Seções mínimas de condutores de aterramento enterrados no solo",
+  "item_norma": "NBR 5410:2004, 6.4.1.2.1",
+  "natureza": "normativa",
+  "fonte": {"documento": "NBR5410_comentada.pdf", "paginas_pdf": [153], "origem": "transcrição manual"},
+  "unidade": "mm²",
+  "valores": {
+    "protegido_corrosao_protegido_mecanico": {"cobre": 2.5, "aco": 10},
+    "protegido_corrosao_sem_protecao_mecanica": {"cobre": 16, "aco": 16},
+    "nao_protegido_corrosao": {"cobre": 50, "aco": 80}
+  },
+  "notas": ["Condutor de aterramento (até o eletrodo) é distinto do condutor de equipotencialização principal (6.4.4.1.1)."]
+}

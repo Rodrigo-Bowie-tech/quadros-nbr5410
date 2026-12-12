@@ -1,0 +1,90 @@
+{
+  "tabela": "Diâmetros externos",
+  "titulo": "ÁREA DOS CABOS HEPR - 0,6-1KV - 90°C",
+  "item_norma": "NBR 5410:2004, 6.2.11.1.6 (uso)",
+  "natureza": "catalogo",
+  "fonte": {
+    "planilha": "rev12, aba 'ÁREA DO CABO 90°C'",
+    "fabricante": "não identificado na planilha"
+  },
+  "cabo": {
+    "isolacao": "HEPR",
+    "tensao_isolamento": "0,6/1kV",
+    "temperatura_c": 90,
+    "tipo": "unipolar"
+  },
+  "itens": {
+    "1.5": {
+      "diametro_externo_mm": 4.7,
+      "peso_kg_m": 0.033
+    },
+    "2.5": {
+      "diametro_externo_mm": 5.1,
+      "peso_kg_m": 0.044
+    },
+    "4": {
+      "diametro_externo_mm": 5.7,
+      "peso_kg_m": 0.059
+    },
+    "6": {
+      "diametro_externo_mm": 6.2,
+      "peso_kg_m": 0.079
+    },
+    "10": {
+      "diametro_externo_mm": 7.7,
+      "peso_kg_m": 0.123
+    },
+    "16": {
+      "diametro_externo_mm": 8.6,
+      "peso_kg_m": 0.178
+    },
+    "25": {
+      "diametro_externo_mm": 10.4,
+      "peso_kg_m": 0.274
+    },
+    "35": {
+      "diametro_externo_mm": 11.3,
+      "peso_kg_m": 0.361
+    },
+    "50": {
+      "diametro_externo_mm": 14,
+      "peso_kg_m": 0.509
+    },
+    "70": {
+      "diametro_externo_mm": 15.4,
+      "peso_kg_m": 0.685
+    },
+    "95": {
+      "diametro_externo_mm": 17,
+      "peso_kg_m": 0.899
+    },
+    "120": {
+      "diametro_externo_mm": 19,
+      "peso_kg_m": 1.13
+    },
+    "150": {
+      "diametro_externo_mm": 21.2,
+      "peso_kg_m": 1.423
+    },
+    "185": {
+      "diametro_externo_mm": 23.4,
+      "peso_kg_m": 1.712
+    },
+    "240": {
+      "diametro_externo_mm": 27.3,
+      "peso_kg_m": 2.277
+    },
+    "300": {
+      "diametro_externo_mm": 29.8,
+      "peso_kg_m": 2.867
+    },
+    "400": {
+      "diametro_externo_mm": 33.9,
+      "peso_kg_m": 3.842
+    },
+    "500": {
+      "diametro_externo_mm": 38,
+      "peso_kg_m": 4.738
+    }
+  }
+}

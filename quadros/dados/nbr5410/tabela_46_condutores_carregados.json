@@ -1,0 +1,32 @@
+{
+  "tabela": "Tabela 46",
+  "titulo": "Número de condutores carregados em função do tipo de circuito",
+  "item_norma": "NBR 5410:2004, 6.2.5.6",
+  "natureza": "normativa",
+  "fonte": {"documento": "NBR5410_comentada.pdf", "paginas_pdf": [119, 120], "origem": "transcrição manual"},
+  "condutores_carregados": {
+    "monofasico_2_condutores": 2,
+    "monofasico_3_condutores": 2,
+    "duas_fases_sem_neutro": 2,
+    "duas_fases_com_neutro": 3,
+    "trifasico_sem_neutro": 3,
+    "trifasico_com_neutro": "3 ou 4"
+  },
+  "neutro_carregado": {
+    "tdh_terceira_limite_pct": 15,
+    "condutores_carregados_acima_do_limite": 4,
+    "fator_correcao_neutro": 0.86,
+    "coluna_de_referencia": 3,
+    "item": "6.2.5.6.1: aplica-se 0,86 às capacidades de três condutores carregados"
+  },
+  "neutro_dimensiona": {
+    "tdh_terceira_limite_pct": 33,
+    "estimativa_corrente_neutro": "I_N ≈ 3 × TDH₃ × I_fase (Anexo A, A.6.2)",
+    "fator_harmonicas_triplas": 3,
+    "item": "6.2.6.2.5 e Anexo F: acima de 33% a corrente do neutro pode superar a de fase e dimensiona o circuito"
+  },
+  "notas": [
+    "PE não é condutor carregado; PEN conta como neutro (6.2.5.6.2).",
+    "O fator 0,86 só se aplica a circuitos trifásicos com neutro (nota 3)."
+  ]
+}

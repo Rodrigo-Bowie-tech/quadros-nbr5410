@@ -1,0 +1,131 @@
+{
+  "tabela": "Tabela 40",
+  "paginas_pdf": [
+    114
+  ],
+  "valores": {
+    "ambiente": {
+      "10": {
+        "PVC": 1.22,
+        "EPR/XLPE": 1.15
+      },
+      "15": {
+        "PVC": 1.17,
+        "EPR/XLPE": 1.12
+      },
+      "20": {
+        "PVC": 1.12,
+        "EPR/XLPE": 1.08
+      },
+      "25": {
+        "PVC": 1.06,
+        "EPR/XLPE": 1.04
+      },
+      "35": {
+        "PVC": 0.94,
+        "EPR/XLPE": 0.96
+      },
+      "40": {
+        "PVC": 0.87,
+        "EPR/XLPE": 0.91
+      },
+      "45": {
+        "PVC": 0.79,
+        "EPR/XLPE": 0.87
+      },
+      "50": {
+        "PVC": 0.71,
+        "EPR/XLPE": 0.82
+      },
+      "55": {
+        "PVC": 0.61,
+        "EPR/XLPE": 0.76
+      },
+      "60": {
+        "PVC": 0.5,
+        "EPR/XLPE": 0.71
+      },
+      "65": {
+        "PVC": null,
+        "EPR/XLPE": 0.65
+      },
+      "70": {
+        "PVC": null,
+        "EPR/XLPE": 0.58
+      },
+      "75": {
+        "PVC": null,
+        "EPR/XLPE": 0.5
+      },
+      "80": {
+        "PVC": null,
+        "EPR/XLPE": 0.41
+      }
+    },
+    "solo": {
+      "10": {
+        "PVC": 1.1,
+        "EPR/XLPE": 1.07
+      },
+      "15": {
+        "PVC": 1.05,
+        "EPR/XLPE": 1.04
+      },
+      "25": {
+        "PVC": 0.95,
+        "EPR/XLPE": 0.96
+      },
+      "30": {
+        "PVC": 0.89,
+        "EPR/XLPE": 0.93
+      },
+      "35": {
+        "PVC": 0.84,
+        "EPR/XLPE": 0.89
+      },
+      "40": {
+        "PVC": 0.77,
+        "EPR/XLPE": 0.85
+      },
+      "45": {
+        "PVC": 0.71,
+        "EPR/XLPE": 0.8
+      },
+      "50": {
+        "PVC": 0.63,
+        "EPR/XLPE": 0.76
+      },
+      "55": {
+        "PVC": 0.55,
+        "EPR/XLPE": 0.71
+      },
+      "60": {
+        "PVC": 0.45,
+        "EPR/XLPE": 0.65
+      },
+      "65": {
+        "PVC": null,
+        "EPR/XLPE": 0.6
+      },
+      "70": {
+        "PVC": null,
+        "EPR/XLPE": 0.53
+      },
+      "75": {
+        "PVC": null,
+        "EPR/XLPE": 0.46
+      },
+      "80": {
+        "PVC": null,
+        "EPR/XLPE": 0.38
+      }
+    }
+  },
+  "nota": "As linhas de referência (30 °C ar, 20 °C solo) não aparecem na norma: o fator é 1,00 por definição.",
+  "origem": "extração automática do texto do PDF (quadros.io.extrair_norma)",
+  "fonte_pdf": {
+    "arquivo": "NBR5410_comentada.pdf",
+    "sha256": "a755bbcb9afb2ea99b9230037fadebd1ba02c887027c27461121a18397f71ee1",
+    "norma": "ABNT NBR 5410:2004"
+  }
+}

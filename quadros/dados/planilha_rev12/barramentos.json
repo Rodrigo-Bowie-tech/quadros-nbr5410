@@ -1,0 +1,677 @@
+{
+  "aba": "BARRAMENTO",
+  "intervalo": "A2:J46",
+  "colunas": [
+    "1_nua",
+    "1_pintada",
+    "2_nuas",
+    "2_pintadas",
+    "3_nuas",
+    "3_pintadas",
+    "4_nuas",
+    "4_pintadas"
+  ],
+  "itens": [
+    {
+      "linha_planilha": 3,
+      "dimensao_mm": "13 x 1,5",
+      "dimensao_pol": "1/2 x 1/16",
+      "capacidade_a": {
+        "1_nua": 85,
+        "1_pintada": 95,
+        "2_nuas": 135,
+        "2_pintadas": 150,
+        "3_nuas": 170,
+        "3_pintadas": 190,
+        "4_nuas": 231,
+        "4_pintadas": 258
+      }
+    },
+    {
+      "linha_planilha": 4,
+      "dimensao_mm": "10 x 2",
+      "dimensao_pol": "3/8 x 3/32",
+      "capacidade_a": {
+        "1_nua": 90,
+        "1_pintada": 105,
+        "2_nuas": 142,
+        "2_pintadas": 164,
+        "3_nuas": 180,
+        "3_pintadas": 210,
+        "4_nuas": 245,
+        "4_pintadas": 285
+      }
+    },
+    {
+      "linha_planilha": 5,
+      "dimensao_mm": "13 x 2",
+      "dimensao_pol": "1/2 x 3/32",
+      "capacidade_a": {
+        "1_nua": 110,
+        "1_pintada": 125,
+        "2_nuas": 174,
+        "2_pintadas": 196,
+        "3_nuas": 220,
+        "3_pintadas": 250,
+        "4_nuas": 300,
+        "4_pintadas": 340
+      }
+    },
+    {
+      "linha_planilha": 6,
+      "dimensao_mm": "15 x 2",
+      "dimensao_pol": "5/8 x 3/32",
+      "capacidade_a": {
+        "1_nua": 140,
+        "1_pintada": 155,
+        "2_nuas": 220,
+        "2_pintadas": 245,
+        "3_nuas": 280,
+        "3_pintadas": 310,
+        "4_nuas": 380,
+        "4_pintadas": 420
+      }
+    },
+    {
+      "linha_planilha": 7,
+      "dimensao_mm": "20 x 2",
+      "dimensao_pol": "3/4 x 3/32",
+      "capacidade_a": {
+        "1_nua": 165,
+        "1_pintada": 180,
+        "2_nuas": 260,
+        "2_pintadas": 284,
+        "3_nuas": 330,
+        "3_pintadas": 350,
+        "4_nuas": 450,
+        "4_pintadas": 490
+      }
+    },
+    {
+      "linha_planilha": 8,
+      "dimensao_mm": "10 x 3",
+      "dimensao_pol": "3/8 x 1/8",
+      "capacidade_a": {
+        "1_nua": 110,
+        "1_pintada": 125,
+        "2_nuas": 174,
+        "2_pintadas": 196,
+        "3_nuas": 220,
+        "3_pintadas": 250,
+        "4_nuas": 300,
+        "4_pintadas": 340
+      }
+    },
+    {
+      "linha_planilha": 9,
+      "dimensao_mm": "13 x 3",
+      "dimensao_pol": "1/2 x 1/8",
+      "capacidade_a": {
+        "1_nua": 140,
+        "1_pintada": 155,
+        "2_nuas": 220,
+        "2_pintadas": 245,
+        "3_nuas": 280,
+        "3_pintadas": 310,
+        "4_nuas": 380,
+        "4_pintadas": 420
+      }
+    },
+    {
+      "linha_planilha": 10,
+      "dimensao_mm": "15 x 3",
+      "dimensao_pol": "5/8 x 1/8",
+      "capacidade_a": {
+        "1_nua": 165,
+        "1_pintada": 180,
+        "2_nuas": 260,
+        "2_pintadas": 284,
+        "3_nuas": 330,
+        "3_pintadas": 360,
+        "4_nuas": 450,
+        "4_pintadas": 490
+      }
+    },
+    {
+      "linha_planilha": 11,
+      "dimensao_mm": "20 x 3",
+      "dimensao_pol": "3/4 x 1/8",
+      "capacidade_a": {
+        "1_nua": 200,
+        "1_pintada": 220,
+        "2_nuas": 316,
+        "2_pintadas": 348,
+        "3_nuas": 400,
+        "3_pintadas": 440,
+        "4_nuas": 544,
+        "4_pintadas": 596
+      }
+    },
+    {
+      "linha_planilha": 12,
+      "dimensao_mm": "22 x 3",
+      "dimensao_pol": "7/8 x 1/8",
+      "capacidade_a": {
+        "1_nua": 230,
+        "1_pintada": 256,
+        "2_nuas": 363,
+        "2_pintadas": 403,
+        "3_nuas": 480,
+        "3_pintadas": 510,
+        "4_nuas": 625,
+        "4_pintadas": 693
+      }
+    },
+    {
+      "linha_planilha": 13,
+      "dimensao_mm": "25 x 3",
+      "dimensao_pol": "1 x 1/8",
+      "capacidade_a": {
+        "1_nua": 260,
+        "1_pintada": 285,
+        "2_nuas": 410,
+        "2_pintadas": 450,
+        "3_nuas": 520,
+        "3_pintadas": 570,
+        "4_nuas": 707,
+        "4_pintadas": 775
+      }
+    },
+    {
+      "linha_planilha": 14,
+      "dimensao_mm": "50 x 3",
+      "dimensao_pol": "1.1/4 x 1/8",
+      "capacidade_a": {
+        "1_nua": 310,
+        "1_pintada": 350,
+        "2_nuas": 490,
+        "2_pintadas": 553,
+        "3_nuas": 620,
+        "3_pintadas": 700,
+        "4_nuas": 843,
+        "4_pintadas": 952
+      }
+    },
+    {
+      "linha_planilha": 15,
+      "dimensao_mm": "40 x 3",
+      "dimensao_pol": "1.1/2 x 1/8",
+      "capacidade_a": {
+        "1_nua": 365,
+        "1_pintada": 410,
+        "2_nuas": 576,
+        "2_pintadas": 648,
+        "3_nuas": 730,
+        "3_pintadas": 820,
+        "4_nuas": 993,
+        "4_pintadas": 1115
+      }
+    },
+    {
+      "linha_planilha": 16,
+      "dimensao_mm": "44 x 3",
+      "dimensao_pol": "1.3/4 x 1/8",
+      "capacidade_a": {
+        "1_nua": 420,
+        "1_pintada": 480,
+        "2_nuas": 684,
+        "2_pintadas": 727,
+        "3_nuas": 840,
+        "3_pintadas": 920,
+        "4_nuas": 1142,
+        "4_pintadas": 1251
+      }
+    },
+    {
+      "linha_planilha": 17,
+      "dimensao_mm": "50 x 3",
+      "dimensao_pol": "2 x 1/8",
+      "capacidade_a": {
+        "1_nua": 465,
+        "1_pintada": 530,
+        "2_nuas": 734,
+        "2_pintadas": 837,
+        "3_nuas": 930,
+        "3_pintadas": 1080,
+        "4_nuas": 1265,
+        "4_pintadas": 1440
+      }
+    },
+    {
+      "linha_planilha": 18,
+      "dimensao_mm": "13 x 4",
+      "dimensao_pol": "1/2 x 5/32",
+      "capacidade_a": {
+        "1_nua": 165,
+        "1_pintada": 180,
+        "2_nuas": 260,
+        "2_pintadas": 284,
+        "3_nuas": 330,
+        "3_pintadas": 360,
+        "4_nuas": 450,
+        "4_pintadas": 490
+      }
+    },
+    {
+      "linha_planilha": 19,
+      "dimensao_mm": "20 x 4",
+      "dimensao_pol": "3/4 x 5/32",
+      "capacidade_a": {
+        "1_nua": 230,
+        "1_pintada": 255,
+        "2_nuas": 363,
+        "2_pintadas": 403,
+        "3_nuas": 460,
+        "3_pintadas": 510,
+        "4_nuas": 625,
+        "4_pintadas": 693
+      }
+    },
+    {
+      "linha_planilha": 20,
+      "dimensao_mm": "25 x 4",
+      "dimensao_pol": "1 x 5/32",
+      "capacidade_a": {
+        "1_nua": 295,
+        "1_pintada": 325,
+        "2_nuas": 466,
+        "2_pintadas": 513,
+        "3_nuas": 590,
+        "3_pintadas": 650,
+        "4_nuas": 802,
+        "4_pintadas": 884
+      }
+    },
+    {
+      "linha_planilha": 21,
+      "dimensao_mm": "30 x 4",
+      "dimensao_pol": "1.1/4 x 5/32",
+      "capacidade_a": {
+        "1_nua": 350,
+        "1_pintada": 395,
+        "2_nuas": 553,
+        "2_pintadas": 624,
+        "3_nuas": 700,
+        "3_pintadas": 790,
+        "4_nuas": 952,
+        "4_pintadas": 1074
+      }
+    },
+    {
+      "linha_planilha": 22,
+      "dimensao_mm": "40 x 4",
+      "dimensao_pol": "1.1/2 x 5/32",
+      "capacidade_a": {
+        "1_nua": 405,
+        "1_pintada": 455,
+        "2_nuas": 640,
+        "2_pintadas": 720,
+        "3_nuas": 810,
+        "3_pintadas": 910,
+        "4_nuas": 1100,
+        "4_pintadas": 1237
+      }
+    },
+    {
+      "linha_planilha": 23,
+      "dimensao_mm": "50 x 4",
+      "dimensao_pol": "2 x 5/32",
+      "capacidade_a": {
+        "1_nua": 520,
+        "1_pintada": 600,
+        "2_nuas": 820,
+        "2_pintadas": 948,
+        "3_nuas": 1040,
+        "3_pintadas": 1200,
+        "4_nuas": 1414,
+        "4_pintadas": 1632
+      }
+    },
+    {
+      "linha_planilha": 24,
+      "dimensao_mm": "20 x 5",
+      "dimensao_pol": "3/4 x 3/16",
+      "capacidade_a": {
+        "1_nua": 250,
+        "1_pintada": 275,
+        "2_nuas": 395,
+        "2_pintadas": 435,
+        "3_nuas": 500,
+        "3_pintadas": 550,
+        "4_nuas": 680,
+        "4_pintadas": 748
+      }
+    },
+    {
+      "linha_planilha": 25,
+      "dimensao_mm": "22 x 5",
+      "dimensao_pol": "7/8 x 3/16",
+      "capacidade_a": {
+        "1_nua": 290,
+        "1_pintada": 320,
+        "2_nuas": 458,
+        "2_pintadas": 505,
+        "3_nuas": 580,
+        "3_pintadas": 640,
+        "4_nuas": 790,
+        "4_pintadas": 870
+      }
+    },
+    {
+      "linha_planilha": 26,
+      "dimensao_mm": "25 x 5",
+      "dimensao_pol": "1 x 3/16",
+      "capacidade_a": {
+        "1_nua": 320,
+        "1_pintada": 360,
+        "2_nuas": 506,
+        "2_pintadas": 549,
+        "3_nuas": 640,
+        "3_pintadas": 720,
+        "4_nuas": 870,
+        "4_pintadas": 979
+      }
+    },
+    {
+      "linha_planilha": 27,
+      "dimensao_mm": "30 x 5",
+      "dimensao_pol": "1.1/4 x 3/16",
+      "capacidade_a": {
+        "1_nua": 385,
+        "1_pintada": 435,
+        "2_nuas": 608,
+        "2_pintadas": 687,
+        "3_nuas": 770,
+        "3_pintadas": 870,
+        "4_nuas": 1047,
+        "4_pintadas": 1183
+      }
+    },
+    {
+      "linha_planilha": 28,
+      "dimensao_mm": "40 x 5",
+      "dimensao_pol": "1.1/2 x 3/16",
+      "capacidade_a": {
+        "1_nua": 450,
+        "1_pintada": 500,
+        "2_nuas": 710,
+        "2_pintadas": 790,
+        "3_nuas": 900,
+        "3_pintadas": 1000,
+        "4_nuas": 1224,
+        "4_pintadas": 1360
+      }
+    },
+    {
+      "linha_planilha": 29,
+      "dimensao_mm": "50 x 5",
+      "dimensao_pol": "2 x 3/16",
+      "capacidade_a": {
+        "1_nua": 575,
+        "1_pintada": 655,
+        "2_nuas": 908,
+        "2_pintadas": 1055,
+        "3_nuas": 1150,
+        "3_pintadas": 1510,
+        "4_nuas": 1564,
+        "4_pintadas": 1780
+      }
+    },
+    {
+      "linha_planilha": 30,
+      "dimensao_mm": "60 x 5",
+      "dimensao_pol": "2.1/2 x 3/16",
+      "capacidade_a": {
+        "1_nua": 695,
+        "1_pintada": 785,
+        "2_nuas": 1098,
+        "2_pintadas": 1240,
+        "3_nuas": 1390,
+        "3_pintadas": 1570,
+        "4_nuas": 1890,
+        "4_pintadas": 2135
+      }
+    },
+    {
+      "linha_planilha": 31,
+      "dimensao_mm": "80 x 5",
+      "dimensao_pol": "3 x 3/16",
+      "capacidade_a": {
+        "1_nua": 815,
+        "1_pintada": 910,
+        "2_nuas": 1287,
+        "2_pintadas": 1438,
+        "3_nuas": 1630,
+        "3_pintadas": 1820,
+        "4_nuas": 2217,
+        "4_pintadas": 2475
+      }
+    },
+    {
+      "linha_planilha": 32,
+      "dimensao_mm": "100 x 5",
+      "dimensao_pol": "4 x 3/16",
+      "capacidade_a": {
+        "1_nua": 1050,
+        "1_pintada": 1185,
+        "2_nuas": 1660,
+        "2_pintadas": 1872,
+        "3_nuas": 2100,
+        "3_pintadas": 2370,
+        "4_nuas": 2856,
+        "4_pintadas": 3223
+      }
+    },
+    {
+      "linha_planilha": 33,
+      "dimensao_mm": "25 x 6",
+      "dimensao_pol": "1 x 1/4",
+      "capacidade_a": {
+        "1_nua": 375,
+        "1_pintada": 420,
+        "2_nuas": 592,
+        "2_pintadas": 663,
+        "3_nuas": 750,
+        "3_pintadas": 840,
+        "4_nuas": 1020,
+        "4_pintadas": 1100
+      }
+    },
+    {
+      "linha_planilha": 34,
+      "dimensao_mm": "32 x 6",
+      "dimensao_pol": "1.1/4 x 1/4",
+      "capacidade_a": {
+        "1_nua": 455,
+        "1_pintada": 505,
+        "2_nuas": 720,
+        "2_pintadas": 798,
+        "3_nuas": 910,
+        "3_pintadas": 1010,
+        "4_nuas": 1237,
+        "4_pintadas": 1373
+      }
+    },
+    {
+      "linha_planilha": 35,
+      "dimensao_mm": "40 x 6",
+      "dimensao_pol": "1.1/2 x 1/4",
+      "capacidade_a": {
+        "1_nua": 530,
+        "1_pintada": 610,
+        "2_nuas": 837,
+        "2_pintadas": 964,
+        "3_nuas": 1080,
+        "3_pintadas": 1220,
+        "4_nuas": 1440,
+        "4_pintadas": 1460
+      }
+    },
+    {
+      "linha_planilha": 36,
+      "dimensao_mm": "50 x 6",
+      "dimensao_pol": "2 x 1/4",
+      "capacidade_a": {
+        "1_nua": 670,
+        "1_pintada": 750,
+        "2_nuas": 1058,
+        "2_pintadas": 1185,
+        "3_nuas": 1340,
+        "3_pintadas": 1500,
+        "4_nuas": 1822,
+        "4_pintadas": 2040
+      }
+    },
+    {
+      "linha_planilha": 37,
+      "dimensao_mm": "60 x 6",
+      "dimensao_pol": "2.1/2 x 1/4",
+      "capacidade_a": {
+        "1_nua": 810,
+        "1_pintada": 906,
+        "2_nuas": 1280,
+        "2_pintadas": 1430,
+        "3_nuas": 1620,
+        "3_pintadas": 1810,
+        "4_nuas": 2203,
+        "4_pintadas": 2460
+      }
+    },
+    {
+      "linha_planilha": 38,
+      "dimensao_mm": "80 x 6",
+      "dimensao_pol": "3 x ¼",
+      "capacidade_a": {
+        "1_nua": 950,
+        "1_pintada": 1045,
+        "2_nuas": 1900,
+        "2_pintadas": 1950,
+        "3_nuas": 1900,
+        "3_pintadas": 2090,
+        "4_nuas": 2584,
+        "4_pintadas": 2842
+      }
+    },
+    {
+      "linha_planilha": 39,
+      "dimensao_mm": "100 x 6",
+      "dimensao_pol": "4 x 1/4",
+      "capacidade_a": {
+        "1_nua": 1230,
+        "1_pintada": 1380,
+        "2_nuas": 1943,
+        "2_pintadas": 2130,
+        "3_nuas": 2460,
+        "3_pintadas": 2760,
+        "4_nuas": 3346,
+        "4_pintadas": 3753
+      }
+    },
+    {
+      "linha_planilha": 40,
+      "dimensao_mm": "127 x 6",
+      "dimensao_pol": "5 x 1/4",
+      "capacidade_a": {
+        "1_nua": 1480,
+        "1_pintada": 1685,
+        "2_nuas": 2338,
+        "2_pintadas": 2662,
+        "3_nuas": 2950,
+        "3_pintadas": 3370,
+        "4_nuas": 4023,
+        "4_pintadas": 4563
+      }
+    },
+    {
+      "linha_planilha": 41,
+      "dimensao_mm": "152 x 6",
+      "dimensao_pol": "6 x 1/4",
+      "capacidade_a": {
+        "1_nua": 1735,
+        "1_pintada": 1920,
+        "2_nuas": 2740,
+        "2_pintadas": 3033,
+        "3_nuas": 3470,
+        "3_pintadas": 3840,
+        "4_nuas": 4720,
+        "4_pintadas": 5222
+      }
+    },
+    {
+      "linha_planilha": 42,
+      "dimensao_mm": "203 x 6",
+      "dimensao_pol": "8 x 1/4",
+      "capacidade_a": {
+        "1_nua": 2230,
+        "1_pintada": 2435,
+        "2_nuas": 3523,
+        "2_pintadas": 3847,
+        "3_nuas": 4460,
+        "3_pintadas": 4870,
+        "4_nuas": 6065,
+        "4_pintadas": 6623
+      }
+    },
+    {
+      "linha_planilha": 43,
+      "dimensao_mm": "40 x 8",
+      "dimensao_pol": "1.1/2 x 5/16",
+      "capacidade_a": {
+        "1_nua": 595,
+        "1_pintada": 675,
+        "2_nuas": 940,
+        "2_pintadas": 1085,
+        "3_nuas": 1190,
+        "3_pintadas": 1350,
+        "4_nuas": 1618,
+        "4_pintadas": 1834
+      }
+    },
+    {
+      "linha_planilha": 44,
+      "dimensao_mm": "50 x 8",
+      "dimensao_pol": "2 x 5/16",
+      "capacidade_a": {
+        "1_nua": 755,
+        "1_pintada": 865,
+        "2_nuas": 1193,
+        "2_pintadas": 1366,
+        "3_nuas": 1510,
+        "3_pintadas": 1730,
+        "4_nuas": 2053,
+        "4_pintadas": 2353
+      }
+    },
+    {
+      "linha_planilha": 45,
+      "dimensao_mm": "60 x 8",
+      "dimensao_pol": "2.1/2 x 5/16",
+      "capacidade_a": {
+        "1_nua": 915,
+        "1_pintada": 1025,
+        "2_nuas": 1448,
+        "2_pintadas": 1620,
+        "3_nuas": 1830,
+        "3_pintadas": 2050,
+        "4_nuas": 2490,
+        "4_pintadas": 2796
+      }
+    },
+    {
+      "linha_planilha": 46,
+      "dimensao_mm": "80 x 8",
+      "dimensao_pol": "3 x 5/16",
+      "capacidade_a": {
+        "1_nua": 1070,
+        "1_pintada": 1210,
+        "2_nuas": 1690,
+        "2_pintadas": 1912,
+        "3_nuas": 2140,
+        "3_pintadas": 2420,
+        "4_nuas": 2910,
+        "4_pintadas": 3290
+      }
+    }
+  ],
+  "planilha_sha256": "e689ba6d1d8a52ca5c3e205b08c9bb1ed253e1fa2bc8c97c549b557206b186f1"
+}

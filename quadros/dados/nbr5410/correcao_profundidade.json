@@ -1,0 +1,13 @@
+{
+  "tabela": "Correção de profundidade (FCP)",
+  "titulo": "Redução de capacidade para linhas enterradas abaixo de 0,7 m",
+  "item_norma": "Regra prática — não consta da NBR 5410 (Tabelas 44 e 45 valem para 0,7 m; outros casos: NBR 11301)",
+  "natureza": "criterio_de_projeto",
+  "fonte": {"documento": "Roteiro 6.3.1 e Anexo A, A.6.4", "origem": "transcrição manual"},
+  "profundidade_referencia_cm": 70,
+  "profundidade_maxima_cm": 200,
+  "reducao_por_passo": 0.01,
+  "passo_cm": 10,
+  "formula": "FCP = 1 − 0,01 × (prof_cm − 70) / 10, para 70 ≤ prof ≤ 200 cm",
+  "notas": ["Aplicada só quando ConfiguracaoProjeto.aplicar_correcao_profundidade = True; o relatório a identifica como critério de projeto."]
+}

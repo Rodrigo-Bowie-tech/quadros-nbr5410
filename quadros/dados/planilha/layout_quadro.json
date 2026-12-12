@@ -1,0 +1,99 @@
+{
+  "tabela": "Layout da aba QUADRO DE CARGA",
+  "titulo": "Onde cada dado do quadro está nas planilhas de referência",
+  "item_norma": null,
+  "natureza": "importacao",
+  "fonte": {
+    "planilha": "rev12 ('QUADRO DE CARGA_teste_queda de tensão_rev12.xlsx') e 'QUADRO DE CARGA_baixado.xlsx', aba 'QUADRO DE CARGA'",
+    "nota": "As colunas são achadas pelo texto do cabeçalho (sem acento, maiúsculas), não pela letra: as duas planilhas têm as mesmas colunas de carga e posições diferentes para o resto."
+  },
+  "aba": "QUADRO DE CARGA",
+  "linha_cabecalho": 3,
+  "linha_subcabecalho": 4,
+  "linha_potencia_unitaria": 4,
+  "primeira_linha_circuito": 5,
+  "rotulo_total": "TOTAL",
+  "rotulo_reserva": "RESERVA",
+  "marca_fase": "qualquer texto não vazio na coluna da fase (a planilha usa 'x' ou 'X')",
+  "grupos_carga": [
+    {"cabecalho": "ILUMINACAO (W)", "rotulo": "Iluminação", "tipo": "iluminacao", "unidade": "W", "fator_potencia": 1.0},
+    {"cabecalho": "TOMADAS (W)", "rotulo": "Tomadas", "tipo": "tug", "unidade": "W", "fator_potencia": 0.92},
+    {"cabecalho": "AR COND. (W)", "rotulo": "Ar-condicionado", "tipo": "ar_condicionado", "unidade": "W", "fator_potencia": 0.92},
+    {"cabecalho": "QUADROS (VA)", "rotulo": "Quadro (carga concentrada)", "tipo": "tue", "unidade": "VA", "fator_potencia": 1.0}
+  ],
+  "nota_fator_potencia": "FP por grupo de colunas copiado da fórmula AQ da rev12: =IF(SUM(B:K)+SUM(AF:AO)>=1,1,0.92). A grade não identifica o equipamento, então o FP real (roteiro 6.1) não pode ser consultado: cada carga importada leva este FP marcado como presumido.",
+  "nota_quadros_va": "A coluna QUADROS (VA) é uma carga concentrada sem o quadro a jusante no arquivo: entra como carga de força (TUE). Se for alimentador de outro quadro, cadastre esse quadro e ligue-o pelo circuito (quadro_alimentado).",
+  "campos_entrada": {
+    "queda_admissivel": {"linha": 4, "cabecalho": "QUEDA ADMISSIVEL"},
+    "comprimento": {"linha": 4, "cabecalho": "COMPRIMENTO"},
+    "metodo": {"linha": 3, "cabecalho": "METODO DE INSTALACAO"},
+    "isolacao": {"linha": 3, "cabecalho": "TIPO DE ISOLANTE"},
+    "tensao_isolamento": {"linha": 3, "cabecalho": "TENSAO DE ISOLACAO"},
+    "fator_demanda": {"linha": 3, "cabecalho": "FATOR DE DEMANDA"},
+    "forma_agrupamento": {"linha": 3, "cabecalho": "FORMA DE AGRUPAMENTO"},
+    "circuitos_agrupados": {"linha": 3, "cabecalho": "NUMERO DE CIRCUITOS"},
+    "tipo_linha": {"linha": 3, "cabecalho": "TIPO DE LINHA"},
+    "temperatura": {"linha": 3, "cabecalho": "TEMPERATURA AMBIENTE"},
+    "descricao": {"linha": 3, "cabecalho": "DESCRICAO DO CIRCUITO"},
+    "fases": {"linha": 3, "cabecalho": "FASES", "colunas": 3}
+  },
+  "campos_calculados": {
+    "total_w": {"linha": 3, "cabecalho": "TOTAL (W)"},
+    "fator_potencia": {"linha": 3, "cabecalho": "FATOR DE POTENCIA"},
+    "total_va": {"linha": 3, "cabecalho": "TOTAL (VA)"},
+    "fca": {"linha": 3, "cabecalho": "FATOR DE AGRUPAMENTO"},
+    "fct": {"linha": 3, "cabecalho": "FATOR DE CORRECAO PARA TEM"},
+    "tensao": {"linha": 3, "cabecalho": "TENSAO (V)"},
+    "corrente": {"linha": 3, "cabecalho": "CORRENTE (A)"},
+    "corrente_corrigida": {"linha": 3, "cabecalho": "CORRENTE CORRIGIDA"},
+    "polos": {"linha": 4, "cabecalho": "POLOS"},
+    "disjuntor": {"linha": 4, "cabecalho": "(A)", "exato": true},
+    "equilibrio": {"linha": 3, "cabecalho": "EQUILIBRIO DE FASES", "colunas": 3},
+    "secao_sobrecorrente": {"linha": 3, "cabecalho": "SECAO SOBRECORRENTE"},
+    "secao_queda": {"linha": 3, "cabecalho": "SECAO QUEDA DE TENSAO"},
+    "secao_circuito": {"linha": 3, "cabecalho": ["SECAO POR CIRCUITO", "SECAO (MM"]},
+    "cabos": {"linha": 3, "cabecalho": "S", "exato": true},
+    "secao_queda_calculada": {"linha": 4, "cabecalho": "SECAO POR QUEDA DE TENSAO"}
+  },
+  "rodape": {
+    "desvio_fases": "DESVIO ENTRE FASES",
+    "fator_demanda_geral": "FATOR DE DEMANDA (%)",
+    "metodo": "METODO DE INSTALACAO:",
+    "comprimento": "COMPRIMENTO (M)",
+    "queda_admissivel": "QUEDA ADMISSIVEL",
+    "sistema": "SISTEMA DE TENSAO",
+    "carga_reserva": "CARGA RESERVA",
+    "carga_demandada": "CARGA DEMANDADA",
+    "secao_alimentador": "ALIMENTADOR (MM",
+    "disjuntor_geral": "DISJUNTOR GERAL",
+    "queda_calculada": "QUEDA CALCULADA"
+  },
+  "cabecalho_quadro": {
+    "local": "LOCAL:",
+    "identificacao": "QUADRO:"
+  },
+  "metodos": {
+    "nota": "Texto da coluna MÉTODO DE INSTALAÇÃO: '<método> - <condutores carregados><arranjo>'. O número de condutores carregados é recalculado pelo programa (Tabela 46, polos e neutro); o da planilha só é conferido.",
+    "arranjos": {
+      "TRI": "trifolio",
+      "JUST": "justapostos_plano",
+      "HOR": "espacados_horizontal",
+      "VER": "espacados_vertical"
+    }
+  },
+  "formulas_planilha": {
+    "nota": "Constantes que as fórmulas da rev12 usam. Servem só para reproduzir os números da planilha na validação (roteiro, Fase 9); o cálculo do programa não as usa.",
+    "divisor_corrente_por_polos": {"1": 127, "2": 220, "3": 381},
+    "celula_divisor_corrente": "BF5 = ROUND(AR5/IF(BH5=1,127,IF(BH5=2,220,IF(BH5=3,381,\"\"))),1)",
+    "casas_corrente": 1,
+    "resistividade_circuitos_ohm_mm2_m": 0.017241379310344827,
+    "celula_resistividade_circuitos": "BU5: ρ = 1/58",
+    "resistividade_alimentador_ohm_mm2_m": 0.017857142857142856,
+    "celula_resistividade_alimentador": "BJ108: ρ = 1/56",
+    "pisos_disjuntor_a": {"iluminacao": 16, "tug": 20, "ar_condicionado": 25},
+    "celula_pisos_disjuntor": "BI6: MAX(…,25) se houver ar-condicionado, MAX(…,20) se tomadas, MAX(…,16) se iluminação"
+  },
+  "isolacoes": {"PVC": "PVC", "EPR": "EPR/XLPE", "XLPE": "EPR/XLPE"},
+  "tensoes_isolamento": {"750": "450/750V", "0,6": "0,6/1kV", "0.6": "0,6/1kV", "1 KV": "0,6/1kV", "1KV": "0,6/1kV"},
+  "tipos_linha": {"SUBTERRANEA": true, "NAO SUBTERRANEA": false}
+}

@@ -1,0 +1,111 @@
+{
+  "aba": "AGRUPAMENTO",
+  "intervalo": "A2:O7",
+  "faixas": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    "9 a 11",
+    "12 a 15",
+    "16 a 19",
+    "≥ 20"
+  ],
+  "linhas": {
+    "1": {
+      "forma": "Em feixe: ao ar livre ou sobre superfície; embutidos; em conduto fechado (métodos A a F)",
+      "valores": [
+        1,
+        0.8,
+        0.7,
+        0.65,
+        0.6,
+        0.57,
+        0.54,
+        0.52,
+        0.5,
+        0.45,
+        0.41,
+        0.38
+      ],
+      "tabelas_metodos": "36 a 39 (métodos A a F)"
+    },
+    "2": {
+      "forma": "Camada única sobre parede, piso, ou em bandeja não perfurada ou prateleira (método C)",
+      "valores": [
+        1,
+        0.85,
+        0.79,
+        0.75,
+        0.73,
+        0.72,
+        0.72,
+        0.71,
+        0.7,
+        0.7,
+        0.7,
+        0.7
+      ],
+      "tabelas_metodos": "36 a 37 (método C)"
+    },
+    "3": {
+      "forma": "Camada única no teto (método C)",
+      "valores": [
+        0.95,
+        0.81,
+        0.72,
+        0.68,
+        0.66,
+        0.64,
+        0.63,
+        0.62,
+        0.61,
+        0.61,
+        0.61,
+        0.61
+      ],
+      "tabelas_metodos": null
+    },
+    "4": {
+      "forma": "Camada única em bandeja perfurada (métodos E e F)",
+      "valores": [
+        1,
+        0.88,
+        0.82,
+        0.77,
+        0.75,
+        0.73,
+        0.73,
+        0.72,
+        0.72,
+        0.72,
+        0.72,
+        0.72
+      ],
+      "tabelas_metodos": "38 e 39 (métodos E e F)"
+    },
+    "5": {
+      "forma": "Camada única sobre leito, suporte etc. (métodos E e F)",
+      "valores": [
+        1,
+        0.87,
+        0.82,
+        0.8,
+        0.8,
+        0.79,
+        0.79,
+        0.78,
+        0.78,
+        0.78,
+        0.78,
+        0.78
+      ],
+      "tabelas_metodos": null
+    }
+  },
+  "planilha_sha256": "e689ba6d1d8a52ca5c3e205b08c9bb1ed253e1fa2bc8c97c549b557206b186f1"
+}

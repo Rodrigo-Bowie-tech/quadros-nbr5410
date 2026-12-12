@@ -1,0 +1,25 @@
+{
+  "tabela": "Tabela 48",
+  "paginas_pdf": [
+    123
+  ],
+  "valores": {
+    "ate_25": "igual_a_fase",
+    "35": 25,
+    "50": 25,
+    "70": 35,
+    "95": 50,
+    "120": 70,
+    "150": 70,
+    "185": 95,
+    "240": 120,
+    "300": 150,
+    "400": 185
+  },
+  "origem": "extração automática do texto do PDF (quadros.io.extrair_norma)",
+  "fonte_pdf": {
+    "arquivo": "NBR5410_comentada.pdf",
+    "sha256": "a755bbcb9afb2ea99b9230037fadebd1ba02c887027c27461121a18397f71ee1",
+    "norma": "ABNT NBR 5410:2004"
+  }
+}

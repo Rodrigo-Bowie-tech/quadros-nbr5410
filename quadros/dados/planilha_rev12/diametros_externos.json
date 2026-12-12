@@ -1,0 +1,98 @@
+{
+  "aba": "ÁREA DO CABO 90°C",
+  "intervalo": "A2:D20",
+  "titulo_aba": "ÁREA DOS CABOS HEPR - 0,6-1KV - 90°C",
+  "itens": {
+    "500": {
+      "diametro_externo_mm": 38,
+      "area_mm2": 1134.114947946,
+      "peso_kg_m": 4.738
+    },
+    "400": {
+      "diametro_externo_mm": 33.9,
+      "area_mm2": 902.587423358,
+      "peso_kg_m": 3.842
+    },
+    "300": {
+      "diametro_externo_mm": 29.8,
+      "area_mm2": 697.464985023,
+      "peso_kg_m": 2.867
+    },
+    "240": {
+      "diametro_externo_mm": 27.3,
+      "area_mm2": 585.349397198,
+      "peso_kg_m": 2.277
+    },
+    "185": {
+      "diametro_externo_mm": 23.4,
+      "area_mm2": 430.05261835,
+      "peso_kg_m": 1.712
+    },
+    "150": {
+      "diametro_externo_mm": 21.2,
+      "area_mm2": 352.989350557,
+      "peso_kg_m": 1.423
+    },
+    "120": {
+      "diametro_externo_mm": 19,
+      "area_mm2": 283.528736986,
+      "peso_kg_m": 1.13
+    },
+    "95": {
+      "diametro_externo_mm": 17,
+      "area_mm2": 226.980069222,
+      "peso_kg_m": 0.899
+    },
+    "70": {
+      "diametro_externo_mm": 15.4,
+      "area_mm2": 186.265028431,
+      "peso_kg_m": 0.685
+    },
+    "50": {
+      "diametro_externo_mm": 14,
+      "area_mm2": 153.938040026,
+      "peso_kg_m": 0.509
+    },
+    "35": {
+      "diametro_externo_mm": 11.3,
+      "area_mm2": 100.287491484,
+      "peso_kg_m": 0.361
+    },
+    "25": {
+      "diametro_externo_mm": 10.4,
+      "area_mm2": 84.948665353,
+      "peso_kg_m": 0.274
+    },
+    "16": {
+      "diametro_externo_mm": 8.6,
+      "area_mm2": 58.088048165,
+      "peso_kg_m": 0.178
+    },
+    "10": {
+      "diametro_externo_mm": 7.7,
+      "area_mm2": 46.566257108,
+      "peso_kg_m": 0.123
+    },
+    "6": {
+      "diametro_externo_mm": 6.2,
+      "area_mm2": 30.190705401,
+      "peso_kg_m": 0.079
+    },
+    "4": {
+      "diametro_externo_mm": 5.7,
+      "area_mm2": 25.517586329,
+      "peso_kg_m": 0.059
+    },
+    "2.5": {
+      "diametro_externo_mm": 5.1,
+      "area_mm2": 20.42820623,
+      "peso_kg_m": 0.044
+    },
+    "1.5": {
+      "diametro_externo_mm": 4.7,
+      "area_mm2": 17.349445429,
+      "peso_kg_m": 0.033
+    }
+  },
+  "planilha_sha256": "e689ba6d1d8a52ca5c3e205b08c9bb1ed253e1fa2bc8c97c549b557206b186f1"
+}

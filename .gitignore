@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.coverage
+htmlcov/
+*.egg-info/
+build/
+dist/
+.venv/
+# configuração local do Claude (tem caminhos desta máquina)
+.claude/
+# saídas geradas pelos comandos
+saidas/

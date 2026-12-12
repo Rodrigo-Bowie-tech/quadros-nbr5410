@@ -1,0 +1,42 @@
+{
+  "tabela": "Tabela 48",
+  "titulo": "Seção reduzida do condutor neutro",
+  "item_norma": "NBR 5410:2004, 6.2.6.2.6",
+  "natureza": "normativa",
+  "fonte": {
+    "planilha": "rev12, aba 'NEUTRO'",
+    "conferencia": "NBR5410_comentada.pdf, página [123]"
+  },
+  "igual_a_fase_ate_mm2": 25,
+  "reducao_permitida": {
+    "35": 25,
+    "50": 25,
+    "70": 35,
+    "95": 50,
+    "120": 70,
+    "150": 70,
+    "185": 95,
+    "240": 120,
+    "300": 150,
+    "400": 185
+  },
+  "condicoes_para_reduzir": [
+    "circuito trifásico com neutro, fases > 25 mm²",
+    "circuito presumivelmente equilibrado em serviço normal",
+    "taxa de 3ª harmônica e múltiplas ≤ 15%",
+    "neutro protegido contra sobrecorrentes (5.3.2.2)"
+  ],
+  "regras_harmonicas": {
+    "monofasico": "neutro = fase (6.2.6.2.2)",
+    "tdh_acima_15_ate_33": "neutro ≥ fase, podendo ser igual (6.2.6.2.3)",
+    "duas_fases_e_neutro": "neutro ≥ fase; igual se TDH ≤ 33% (6.2.6.2.4)",
+    "tdh_acima_33": "neutro pode precisar ser maior que a fase — dimensionar por I_N (6.2.6.2.5, Anexo F)"
+  },
+  "extensao_planilha_nao_normativa": {
+    "500": 240,
+    "630": 300,
+    "800": 400,
+    "1000": 500
+  },
+  "correcoes": []
+}
