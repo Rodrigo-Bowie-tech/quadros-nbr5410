@@ -27,6 +27,25 @@ A interface abre no navegador, em http://localhost:8501, e só este computador t
 O projeto é salvo sozinho em `%USERPROFILE%\.quadros\ultimo_projeto.json` e volta ao reabrir a página.
 Para guardar uma versão, use "Salvar projeto (.json)" na barra lateral.
 
+## Versão no navegador (sem instalar Python)
+
+**https://rodrigo-bowie-tech.github.io/quadros-nbr5410/** abre o mesmo app no PC ou no celular. O Python roda
+dentro do navegador (stlite + Pyodide) e nenhum dado do projeto sai do aparelho. Na primeira vez o
+navegador baixa cerca de 40 MB. No celular, "Adicionar à tela inicial" cria um ícone como o de um app.
+Diferenças em relação à versão local: a planilha só entra por upload, e o projeto fica salvo no
+próprio navegador.
+
+O site fica na pasta `docs/`, que o GitHub Pages publica, e não depende de CDN. Para regenerá-lo:
+
+```powershell
+python web\construir.py          # página + pacote com o código e as tabelas (rode a cada mudança no código)
+python web\hospedar.py <stlite\package> <pyodide>   # só ao trocar a versão do stlite/Pyodide
+```
+
+`hospedar.py` copia o build do `@stlite/browser` (npm) e os pacotes do Pyodide que o app usa. As versões
+estão em `web/index.html`. O openpyxl e o reportlab, que não fazem parte do Pyodide, ficam em `docs/wheels/`.
+O reportlab fica na série 4, porque a 5 exige um Pillow mais novo que o do Pyodide.
+
 ## Uso (linha de comando)
 
 ```powershell

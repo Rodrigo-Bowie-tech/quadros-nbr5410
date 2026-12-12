@@ -1,0 +1,13 @@
+{
+  "name": "Quadros NBR 5410",
+  "short_name": "Quadros",
+  "description": "Dimensionamento de circuitos, alimentadores e quadros elétricos conforme a NBR 5410",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#1f4e79",
+  "lang": "pt-BR",
+  "icons": [
+    { "src": "icone.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

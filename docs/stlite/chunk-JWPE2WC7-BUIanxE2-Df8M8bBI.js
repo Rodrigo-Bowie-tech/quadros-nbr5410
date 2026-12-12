@@ -1,0 +1,2 @@
+import{c as e}from"./mermaid.core-NQxTnLA8-Bf1s7SWO.js";function t(e,t){e.accDescr&&t.setAccDescription?.(e.accDescr),e.accTitle&&t.setAccTitle?.(e.accTitle),e.title&&t.setDiagramTitle?.(e.title)}e(t,`populateCommonDb`);export{t};
+//# sourceMappingURL=chunk-JWPE2WC7-BUIanxE2-Df8M8bBI.js.map

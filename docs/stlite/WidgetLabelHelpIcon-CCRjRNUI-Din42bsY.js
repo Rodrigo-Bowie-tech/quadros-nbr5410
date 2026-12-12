@@ -1,0 +1,2 @@
+import{r as e}from"./rolldown-runtime-pP25SEvz.js";import{Wr as t,Xi as n,ds as r,ur as i,za as a}from"./index-Dd9QcQbB-dQRDOLMV.js";import{n as o}from"./styled-components-DpMPgW81-CYsDi1iv.js";var s=(0,e(r(),1).memo)(function({content:e,label:r,ariaLabel:s,placement:c=i.TOP_RIGHT,isLatex:l,markdownProps:u,onMouseEnterDelay:d,containerWidth:f}){return a.jsx(o,{children:a.jsx(t,{content:e,placement:c,isLatex:l,markdownProps:u,onMouseEnterDelay:d,containerWidth:f,ariaLabel:s??n(r)})})});export{s as t};
+//# sourceMappingURL=WidgetLabelHelpIcon-CCRjRNUI-Din42bsY.js.map

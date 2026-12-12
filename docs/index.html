@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <title>Quadros NBR 5410</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icone.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#1f4e79" />
+  <link rel="stylesheet" href="stlite/stlite.css" />
+  <style>
+    #aviso { font-family: system-ui, sans-serif; max-width: 34rem; margin: 3rem auto; padding: 0 1rem; color: #333; }
+    #aviso h1 { font-size: 1.4rem; color: #1f4e79; }
+  </style>
+</head>
+<body>
+  <div id="aviso">
+    <h1>⚡ Quadros NBR 5410</h1>
+    <p>Carregando o programa no seu navegador. Na primeira vez são baixados cerca de 40 MB e pode levar até um
+      minuto; depois fica mais rápido.</p>
+    <p>Os cálculos rodam no próprio aparelho: nenhum dado do projeto é enviado a servidor.</p>
+  </div>
+  <div id="root"></div>
+  <script type="module">
+    // tudo servido pelo próprio site (stlite, Pyodide e pacotes): não depende de CDN
+    import { mount } from "./stlite/stlite.js";
+    const aqui = (p) => new URL(p, location.href).href;
+    mount(
+      {
+        pyodideUrl: aqui("pyodide/pyodide.mjs"),
+        requirements: [
+          "pydantic", "pandas",
+          aqui("wheels/et_xmlfile-2.0.0-py3-none-any.whl"),
+          aqui("wheels/openpyxl-3.1.5-py2.py3-none-any.whl"),
+          aqui("wheels/charset_normalizer-3.5.3-py3-none-any.whl"),
+          aqui("wheels/reportlab-4.5.1-py3-none-any.whl"),
+        ],
+        archives: [{ url: "./quadros.zip", format: "zip", options: {} }],
+        idbfsMountpoints: ["/mnt"],
+        entrypoint: "app_web.py",
+        files: {
+          "app_web.py": `
+import os, runpy, sys
+os.environ["QUADROS_NAVEGADOR"] = "1"
+os.environ["QUADROS_AUTOSAVE"] = "/mnt/quadros"
+if os.getcwd() not in sys.path:
+    sys.path.insert(0, os.getcwd())
+runpy.run_path("quadros/interface/app.py", run_name="__main__")
+`,
+        },
+        streamlitConfig: {
+          "client.toolbarMode": "viewer",
+          "browser.gatherUsageStats": false,
+        },
+      },
+      document.getElementById("root"),
+    );
+    // some o aviso quando o Streamlit desenha a página
+    new MutationObserver((_, obs) => {
+      if (document.querySelector("#root [data-testid='stApp'], #root .stApp")) {
+        document.getElementById("aviso").remove();
+        obs.disconnect();
+      }
+    }).observe(document.getElementById("root"), { childList: true, subtree: true });
+  </script>
+</body>
+</html>

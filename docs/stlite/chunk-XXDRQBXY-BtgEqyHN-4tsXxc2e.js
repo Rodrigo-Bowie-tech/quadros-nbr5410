@@ -1,0 +1,2 @@
+import{c as e}from"./mermaid.core-NQxTnLA8-Bf1s7SWO.js";import{c as t}from"./transform-B2AI7qp--BkoFMWHM.js";var n=e((e,n)=>{let r;return n===`sandbox`&&(r=t(`#i`+e)),t(n===`sandbox`?r.nodes()[0].contentDocument.body:`body`).select(`[id="${e}"]`)},`getDiagramElement`);export{n as t};
+//# sourceMappingURL=chunk-XXDRQBXY-BtgEqyHN-4tsXxc2e.js.map

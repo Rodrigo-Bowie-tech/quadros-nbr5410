@@ -33,6 +33,7 @@ from quadros.relatorio.comum import nome_criterio, num
 from quadros.relatorio.memoria import memoria_linha
 
 EXEMPLO = PASTA_DADOS / "exemplos" / "projeto_exemplo.json"
+NO_NAVEGADOR = os.environ.get("QUADROS_NAVEGADOR") == "1"     # versão web (stlite/Pyodide)
 PASTA_AUTOSAVE = Path(os.environ.get("QUADROS_AUTOSAVE", Path.home() / ".quadros"))
 ARQUIVO_AUTOSAVE = PASTA_AUTOSAVE / "ultimo_projeto.json"
 COR = {"OK": "green", "AVISO": "orange", "ERRO": "red", "NÃO VERIFICADO": "gray"}
@@ -555,6 +556,9 @@ def _salvar_temporario(arquivo) -> Path:
 
 def escolher_planilha(prefixo: str) -> Path | None:
     """Upload ou caminho colado do Explorer (com ou sem aspas)."""
+    if NO_NAVEGADOR:           # no navegador não há disco do computador: só upload
+        arq = st.file_uploader("Planilha (.xlsx)", type=["xlsx", "xlsm"], key=f"{prefixo}_upload")
+        return _salvar_temporario(arq) if arq is not None else None
     c1, c2 = st.columns(2)
     arq = c1.file_uploader("Planilha (.xlsx)", type=["xlsx", "xlsm"], key=f"{prefixo}_upload")
     texto = c2.text_input("ou caminho do arquivo neste computador", key=f"{prefixo}_caminho",
@@ -683,7 +687,7 @@ def principal() -> None:
             st.success("Entrada completa: o cálculo está na aba Resultados.")
     with abas[1]:
         if projeto is None:
-            st.info("Complete o projeto na aba Quadros e na barra lateral: a lista do que falta está no fim da aba "
+            st.info("Complete o projeto na aba Quadros e na barra lateral: a lista do que falta está no topo da aba "
                     "Quadros.")
         else:
             projeto, res = calcular(texto)
