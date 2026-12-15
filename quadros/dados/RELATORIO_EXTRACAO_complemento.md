@@ -134,6 +134,29 @@ As Tabelas 36 a 40 e 48 de referência foram **extraídas automaticamente** do t
     - Uma planilha importada chega incompleta ao editor, com as pendências da importação à vista. Isso vale
       inclusive para a incoerência SUBTERRÂNEA × B1, que o usuário resolve ao escolher o método.
     - O servidor escuta só em localhost.
+26. **Modelo QLF (QUADROS DE CARGAS).** O modelo é importado, exportado e auditado. Decisões:
+    - **Colunas de entrada.** A grade do modelo não tem coluna de método nem de isolação, e as fórmulas dela usam a
+      ampacidade B1 em PVC (aba R E X). Método, isolação, circuitos sem neutro, dispositivo e curva vão na nota do
+      rodapé (A106), em linhas com prefixo fixo. Esquema de aterramento e origem da instalação também vão. Sem a nota,
+      o método é pendência bloqueante.
+    - **Fatores.** O modelo guarda FCT e FCA, não as causas deles. O FCT vira temperatura ambiente quando só uma
+      temperatura da Tabela 40 dá aquele fator: no ar, ou no solo se o método for D. O FCA = 1 vira circuito
+      sozinho. Outro FCA não tem volta única na Tabela 42, então é pendência bloqueante. A exceção é o arquivo que o
+      próprio programa exportou com o FCA intocado: aí o agrupamento volta do projeto gravado na aba oculta, com um
+      aviso.
+    - **Carga reserva global.** O modelo tem uma carga reserva única no rodapé (BI106), por isso o quadro ganhou
+      `reserva_va_total`. Quando informada, ela substitui "circuitos reserva × VA por circuito" na demanda.
+    - **Disjuntor digitado no lugar da fórmula.** É aceito como I_n imposta, com aviso, e o programa verifica a
+      coordenação.
+    - **Modelo vazio.** O arquivo publicado (`modelo_qlf.xlsx`) foi gerado de uma planilha preenchida por
+      `validacao/criar_modelo_qlf.py`. O script apaga as entradas, remove a aba PJLF e limpa autor e
+      "modificado por".
+    - **Fórmulas de critério.** No original, as fórmulas de critério (colunas BF:BH, BI e BT:CD) só existiam nas
+      linhas preenchidas. No modelo vazio, elas foram estendidas às 100 linhas com `IF($AV="","",…)`, para as linhas
+      vazias não darem #VALOR!.
+27. **Aba MEMÓRIA DE CÁLCULO.** É gerada no Excel padrão e no QLF. Traz as tabelas, as equações com a referência e
+    o cálculo refeito em fórmulas do Excel, com o valor do programa ao lado. Conferida no Excel 16 com o projeto de
+    exemplo: nenhum erro de fórmula e 1888 de 1888 passos conferem.
 
 ## Pendências de dado (o programa não vai presumir)
 

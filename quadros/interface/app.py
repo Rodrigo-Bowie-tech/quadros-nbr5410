@@ -43,7 +43,7 @@ CAMPOS_ALIMENTADOR = ["comprimento_m", "metodo_referencia", "arranjo", "isolacao
                       "queda_admissivel_pct", "temperatura_ambiente_c", "forma_agrupamento", "circuitos_agrupados",
                       "dispositivo", "curva", "corrente_nominal_a"]
 CAMPOS_QUADRO = ["local", "sistema_tensao", "esquema_aterramento", "fator_demanda_geral", "fator_diversidade",
-                 "reserva_va_por_circuito"]
+                 "reserva_va_por_circuito", "reserva_va_total"]
 ROTULO_GRADE = {"fases": "Fases (A, AB, ABC…)"}
 
 ss = st.session_state
@@ -503,24 +503,42 @@ def aba_saidas(projeto: Projeto, res, texto: str) -> None:
     from quadros.relatorio.materiais import lista_materiais
     mat = lista_materiais(projeto, res, carregar("eletrodutos"), carregar("materiais"))
     impressao = hashlib.sha1(texto.encode("utf-8")).hexdigest()
-    st.write("O Excel e o PDF são gerados a partir do projeto como está agora.")
+    st.write("O Excel, o modelo QLF e o PDF são gerados a partir do projeto como está agora. As duas planilhas "
+             "trazem a aba **MEMÓRIA DE CÁLCULO**: tabelas, equações com a referência da norma e o cálculo refeito "
+             "em fórmulas do Excel ao lado do valor do programa, para auditoria.")
     if res.status == "ERRO":
         st.warning("Há ERRO normativo: o PDF sai marcado PRELIMINAR.")
-    if st.button("Gerar Excel e PDF", type="primary"):
+    if st.button("Gerar Excel, modelo QLF e PDF", type="primary"):
         from quadros.io.exportar_excel import exportar_excel
+        from quadros.io.exportar_qlf import ErroExportacao, exportar_qlf
         from quadros.relatorio.pdf import exportar_pdf
         with st.spinner("Gerando…"), tempfile.TemporaryDirectory() as pasta:
             xlsx = exportar_excel(projeto, res, mat, Path(pasta) / "quadro_de_cargas.xlsx")
             pdf = exportar_pdf(projeto, res, mat, Path(pasta) / "memoria_de_calculo.pdf")
-            ss.saidas = {"impressao": impressao, "xlsx": Path(xlsx).read_bytes(), "pdf": Path(pdf).read_bytes()}
+            ss.saidas = {"impressao": impressao, "xlsx": Path(xlsx).read_bytes(), "pdf": Path(pdf).read_bytes(),
+                         "qlf": None, "qlf_avisos": [], "qlf_erro": None}
+            try:
+                exp = exportar_qlf(projeto, res, Path(pasta) / "quadro_de_cargas_QLF.xlsx")
+                ss.saidas.update(qlf=Path(exp.caminho).read_bytes(), qlf_avisos=exp.avisos)
+            except ErroExportacao as e:
+                ss.saidas["qlf_erro"] = str(e)
     saidas = ss.get("saidas")
     if saidas and saidas["impressao"] == impressao:
-        c1, c2 = st.columns(2)
+        xlsx_mime = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+        c1, c2, c3 = st.columns(3)
         c1.download_button("Baixar quadro de cargas (.xlsx)", saidas["xlsx"], file_name="quadro_de_cargas.xlsx",
-                           mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-                           width="stretch")
-        c2.download_button("Baixar memória de cálculo (.pdf)", saidas["pdf"], file_name="memoria_de_calculo.pdf",
+                           mime=xlsx_mime, width="stretch")
+        if saidas.get("qlf"):
+            c2.download_button("Baixar no modelo QLF (.xlsx)", saidas["qlf"], file_name="quadro_de_cargas_QLF.xlsx",
+                               mime=xlsx_mime, width="stretch")
+        elif saidas.get("qlf_erro"):
+            c2.error(f"Modelo QLF não gerado: {saidas['qlf_erro']}")
+        c3.download_button("Baixar memória de cálculo (.pdf)", saidas["pdf"], file_name="memoria_de_calculo.pdf",
                            mime="application/pdf", width="stretch")
+        if saidas.get("qlf_avisos"):
+            with st.expander(f"Avisos do modelo QLF ({len(saidas['qlf_avisos'])})"):
+                for a in saidas["qlf_avisos"]:
+                    st.caption(a)
     elif saidas:
         st.caption("O projeto mudou desde a última geração: gere de novo.")
 
@@ -574,15 +592,35 @@ def escolher_planilha(prefixo: str) -> Path | None:
 
 
 def aba_importar() -> None:
-    from quadros.io.importar_quadro import BLOQUEANTE, importar_quadro
-    st.write("Lê a aba **QUADRO DE CARGA** (layout da rev12). O que a planilha não traz fica em branco no editor "
-             "e aparece na lista do que corrigir: nada é presumido além das premissas listadas abaixo.")
+    from quadros.io.importar_qlf import abas_qlf, importar_planilha_quadro, modelo_da_planilha, projeto_gravado
+    from quadros.io.importar_quadro import BLOQUEANTE
+    st.write("Lê a aba **QUADRO DE CARGA** (layout da rev12) ou uma aba **QUADROS DE CARGAS** do modelo QLF; o "
+             "modelo é reconhecido pelo cabeçalho. O que a planilha não traz fica em branco no editor e aparece na "
+             "lista do que corrigir: nada é presumido além das premissas listadas abaixo.")
     caminho = escolher_planilha("importar")
     ident = st.text_input("Identificação do quadro (opcional)", key="ident_importar")
     if caminho is None:
         return
     try:
-        imp = importar_quadro(caminho, identificacao=ident.strip() or None)
+        salvo = projeto_gravado(caminho)
+        modelo = modelo_da_planilha(caminho)
+    except Exception as e:     # arquivo que não abre como planilha: mostra e segue
+        st.error(f"Não foi possível ler a planilha: {e}")
+        return
+    if salvo is not None:
+        st.info("Este arquivo foi exportado pelo programa e guarda o projeto completo. Abrir o projeto gravado "
+                "recupera tudo como foi exportado; importar uma aba lê o que foi editado nela.")
+        if st.button("Abrir o projeto completo gravado neste arquivo", type="primary"):
+            substituir_projeto(salvo)
+            st.toast("Projeto gravado no arquivo aberto.")
+            st.rerun()
+    aba = None
+    if modelo == "qlf":
+        abas = abas_qlf(caminho)
+        aba = st.selectbox("Aba do modelo QLF", abas, key="aba_qlf") if len(abas) > 1 else abas[0]
+        st.caption(f"Modelo QLF — aba **{aba}**")
+    try:
+        imp = importar_planilha_quadro(caminho, aba=aba, identificacao=ident.strip() or None)
     except Exception as e:     # planilha fora do layout: mostra e segue
         st.error(f"Não foi possível ler a planilha: {e}")
         return
@@ -595,8 +633,9 @@ def aba_importar() -> None:
     pend = {quadro["identificacao"]: [f"{p.onde}: {p.texto}" for p in imp.pendencias
                                       if p.nivel == BLOQUEANTE and p.onde != "projeto"]}
     c1, c2 = st.columns(2)
-    if c1.button("Abrir como projeto novo", type="primary", width="stretch"):
+    if c1.button("Abrir como projeto novo", type="primary" if salvo is None else "secondary", width="stretch"):
         dados = projeto_vazio()
+        dados.update(imp.projeto)
         dados["quadros"] = [quadro]
         substituir_projeto(dados, pendencias=pend)
         st.toast("Planilha importada: complete o que falta na aba Quadros.")

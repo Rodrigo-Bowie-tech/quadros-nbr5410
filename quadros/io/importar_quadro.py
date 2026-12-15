@@ -77,6 +77,7 @@ class Importacao:
     pendencias: list[Pendencia]
     calculados: dict[str, dict[str, Any]]       # "1", "2"…, "TOTAL", "RODAPE" → valores e células da planilha
     celulas: dict[str, dict[str, str]]          # mesma chave → campo → célula
+    projeto: dict[str, Any] = field(default_factory=dict)   # dados de projeto que a planilha informa (origem…)
 
     @property
     def bloqueantes(self) -> list[Pendencia]:
@@ -87,7 +88,7 @@ class Importacao:
 
     def modelo_completar(self) -> dict[str, Any]:
         """Esqueleto do JSON de complemento: só o que falta, com null para o usuário preencher."""
-        modelo: dict[str, Any] = {"projeto": {"nome": None, "origem_instalacao": None}}
+        modelo: dict[str, Any] = {"projeto": {"nome": None, "origem_instalacao": None, **self.projeto}}
         circ = {str(c.numero): dict.fromkeys(c.faltando) for c in self.circuitos if c.faltando and not c.vazia}
         if circ:
             modelo["circuitos"] = circ
@@ -113,7 +114,7 @@ class Importacao:
         """Projeto com um quadro, a partir da planilha + complemento. Falta algo → ErroImportacao."""
         comp = copy.deepcopy(completar or {})
         faltas: list[Pendencia] = []
-        proj = comp.get("projeto", {})
+        proj = {**self.projeto, **_sem_comentarios(comp.get("projeto"))}
         for campo in ("nome", "origem_instalacao"):
             if proj.get(campo) in (None, ""):
                 faltas.append(Pendencia(BLOQUEANTE, "projeto", f"informe '{campo}' no complemento", campo=campo))

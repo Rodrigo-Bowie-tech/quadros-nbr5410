@@ -161,10 +161,11 @@ def test_exemplo_calcula_e_gera_saidas(pagina, tmp_path):
     assert any("Entrada completa" in s.value for s in at.success)
     metricas = {m.label: m.value for m in at.metric}
     assert metricas["Demanda"] == "109,2 kVA" and metricas["Disjuntor geral"] == "225 A"
-    at = _botao(at, "Gerar Excel e PDF").click().run()
+    at = _botao(at, "Gerar Excel, modelo QLF e PDF").click().run()
     assert not at.exception, [e.value for e in at.exception]
     saidas = at.session_state["saidas"]
-    assert saidas["xlsx"][:2] == b"PK" and saidas["pdf"][:4] == b"%PDF"
+    assert saidas["xlsx"][:2] == b"PK" and saidas["pdf"][:4] == b"%PDF" and saidas["qlf"][:2] == b"PK"
+    assert saidas["qlf_erro"] is None
     salvo = json.loads((tmp_path / "ultimo_projeto.json").read_text(encoding="utf-8"))
     assert salvo["nome"].startswith("Exemplo")
 
@@ -225,6 +226,27 @@ def test_importar_e_validar_pela_pagina(pagina):
     assert not at.exception, [e.value for e in at.exception]
     cont = at.session_state["validacao"]["contagem"]
     assert cont["erro na planilha"] == 44 and sum(cont.values()) > 90
+
+
+def test_importar_modelo_qlf_pela_pagina(pagina, tmp_path):
+    from quadros.io.exportar_qlf import exportar_qlf
+    from quadros.io.tabelas import PASTA_DADOS, tabelas_calculo
+    from quadros.modelos import Projeto
+    from quadros.nucleo.projeto import calcular_projeto
+    p = Projeto.model_validate_json((PASTA_DADOS / "exemplos" / "projeto_exemplo.json").read_text(encoding="utf-8"))
+    arq = exportar_qlf(p, calcular_projeto(p, tabelas_calculo()), tmp_path / "exportado.xlsx").caminho
+    at = pagina
+    campos = [w for w in at.text_input if w.label == "ou caminho do arquivo neste computador"]
+    campos[0].input(str(arq)).run()
+    assert not at.exception, [e.value for e in at.exception]
+    assert any("guarda o projeto completo" in i.value for i in at.info)
+    _por_rotulo(at.selectbox, "Aba do modelo QLF").select("QC QGBT").run()
+    at = _botao(at, "Abrir como projeto novo").click().run()
+    assert not at.exception, [e.value for e in at.exception]
+    assert [q["identificacao"] for q in at.session_state["projeto"]["quadros"]] == ["QGBT"]
+    assert at.session_state["projeto"]["origem_instalacao"] == p.origem_instalacao.value
+    at = _botao(at, "Abrir o projeto completo gravado neste arquivo").click().run()
+    assert Projeto.model_validate(at.session_state["projeto"]) == p
 
 
 def test_caminho_invalido(pagina):

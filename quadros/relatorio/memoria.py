@@ -145,12 +145,20 @@ def _choque(res: ResultadoLinha) -> Bloco:
     m = r.memoria
     valores = []
     if "I_falta_a" in m:
-        valores = [f"método: {m['metodo']}",
-                   f"R_laço = {num(m['R_laco_ohm'], 4)} Ω ; X_laço = {num(m['X_laco_ohm'], 4)} Ω ; "
-                   f"Z_s = {num(m['Z_s_ohm'], 4)} Ω",
-                   f"I_falta = U_o / Z_s = {num(m['U_o_v'], 0)} / {num(m['Z_s_ohm'], 4)} = {num(m['I_falta_a'], 0)} A",
-                   f"tempo máximo: {num(m.get('tempo_maximo_s'), 1)} s ({m.get('origem_tempo', '—')})",
-                   f"I_a = {num(m.get('I_a_a'), 0)} A ({m.get('origem_I_a', '—')})"]
+        if m.get("Z_s_ohm") is None:          # método convencional: impedância da fonte desconhecida
+            frac = m.get("fracao_convencional", 0.8)
+            valores = [f"método: {m['metodo']}",
+                       f"R_cabo = L × (R_fase + R_PE) = {num(m['R_cabo_ohm'], 4)} Ω",
+                       f"I_falta ≈ {num(frac, 2)} × U_o / R_cabo = {num(frac, 2)} × {num(m['U_o_v'], 0)} / "
+                       f"{num(m['R_cabo_ohm'], 4)} = {num(m['I_falta_a'], 0)} A"]
+        else:
+            valores = [f"método: {m['metodo']}",
+                       f"R_laço = {num(m['R_laco_ohm'], 4)} Ω ; X_laço = {num(m['X_laco_ohm'], 4)} Ω ; "
+                       f"Z_s = {num(m['Z_s_ohm'], 4)} Ω",
+                       f"I_falta = U_o / Z_s = {num(m['U_o_v'], 0)} / {num(m['Z_s_ohm'], 4)} = "
+                       f"{num(m['I_falta_a'], 0)} A"]
+        valores += [f"tempo máximo: {num(m.get('tempo_maximo_s'), 1)} s ({m.get('origem_tempo', '—')})",
+                    f"I_a = {num(m.get('I_a_a'), 0)} A ({m.get('origem_I_a', '—')})"]
     return _bloco("6. Proteção contra choques (seccionamento automático)", r, m.get("formula", "Z_s × I_a ≤ U_o"),
                   valores, f"I_falta = {num(r.valor, 0)} A" if r.valor else "")
 

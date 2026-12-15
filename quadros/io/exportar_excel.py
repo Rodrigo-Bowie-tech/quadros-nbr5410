@@ -233,7 +233,9 @@ def _aba_materiais(wb: Workbook, materiais: ListaMateriais) -> None:
 
 
 def exportar_excel(projeto: Projeto, resultado: ResultadoProjeto, materiais: ListaMateriais,
-                   caminho: str | Path) -> Path:
+                   caminho: str | Path, *, auditoria: bool = True) -> Path:
+    """Resumo, uma aba por quadro, mensagens, materiais e (auditoria=True) a aba MEMÓRIA DE CÁLCULO, com as tabelas,
+    as equações e o cálculo refeito em fórmulas do Excel ao lado do valor do programa."""
     wb = Workbook()
     ws = wb.active
     ws.title = "Resumo"
@@ -259,6 +261,10 @@ def exportar_excel(projeto: Projeto, resultado: ResultadoProjeto, materiais: Lis
         _aba_quadro(wb, projeto, resultado.quadros[ident])
     _aba_mensagens(wb, projeto, resultado)
     _aba_materiais(wb, materiais)
+    if auditoria:
+        from quadros.relatorio.auditoria import escrever_aba_auditoria
+        escrever_aba_auditoria(wb, projeto, resultado, posicao=1)
+        wb.calculation.fullCalcOnLoad = True
     caminho = Path(caminho)
     wb.save(caminho)
     return caminho

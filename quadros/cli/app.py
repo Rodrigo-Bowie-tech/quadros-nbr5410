@@ -1,7 +1,7 @@
 ﻿"""Linha de comando (roteiro, Fase 9).
 
-    python -m quadros importar  PLANILHA.xlsx  [-c complemento.json] [-s projeto.json]
-    python -m quadros calcular  projeto.json   [-s pasta_de_saida]
+    python -m quadros importar  PLANILHA.xlsx  [-a aba] [-c complemento.json] [-s projeto.json] [--gravado]
+    python -m quadros calcular  projeto.json   [-s pasta_de_saida] [--sem-qlf]
     python -m quadros validar   PLANILHA.xlsx  [-r resolucoes.json] [-s VALIDACAO.md]
     python -m quadros tabelas
     python -m quadros interface        (interface gráfica no navegador)
@@ -18,7 +18,8 @@ from typing import Optional
 import typer
 from pydantic import ValidationError
 
-from quadros.io.importar_quadro import ErroImportacao, importar_quadro, relatorio_importacao
+from quadros.io.importar_qlf import abas_qlf, importar_planilha_quadro, modelo_da_planilha, projeto_gravado
+from quadros.io.importar_quadro import ErroImportacao, relatorio_importacao
 from quadros.io.tabelas import carregar, gravar_json, ler_json, listar_tabelas, tabelas_calculo
 from quadros.modelos import Projeto
 from quadros.nucleo.projeto import calcular_projeto
@@ -44,14 +45,39 @@ def _mensagens_de_erro(e: ValidationError) -> str:
 
 @app.command()
 def importar(
-        planilha: Path = typer.Argument(..., exists=True, dir_okay=False, help="Planilha no layout QUADRO DE CARGA"),
+        planilha: Path = typer.Argument(..., exists=True, dir_okay=False,
+                                        help="Planilha QUADRO DE CARGA (rev12) ou QUADROS DE CARGAS (modelo QLF)"),
         complemento: Optional[Path] = typer.Option(None, "--completar", "-c", exists=True, dir_okay=False,
                                                    help="JSON com os dados que a planilha não traz"),
         saida: Path = typer.Option(Path("projeto.json"), "--saida", "-s", help="Projeto JSON gerado"),
-        quadro: Optional[str] = typer.Option(None, "--quadro", "-q", help="Identificação do quadro (ex.: QD-01)")):
-    """Importa a aba QUADRO DE CARGA para um projeto JSON. Nada é presumido: o que falta vai para um complemento."""
-    imp = importar_quadro(planilha, identificacao=quadro)
+        quadro: Optional[str] = typer.Option(None, "--quadro", "-q", help="Identificação do quadro (ex.: QD-01)"),
+        aba: Optional[str] = typer.Option(None, "--aba", "-a", help="Aba do modelo QLF (padrão: a primeira)"),
+        gravado: bool = typer.Option(False, "--gravado",
+                                     help="Arquivo exportado pelo programa: grava o projeto completo guardado nele, "
+                                          "sem ler as abas (edições feitas na planilha ficam de fora)")):
+    """Importa a planilha para um projeto JSON. Nada é presumido: o que falta vai para um complemento."""
+    salvo = projeto_gravado(planilha)
+    if gravado:
+        if salvo is None:
+            typer.echo(f"{planilha.name}: não tem projeto gravado (só arquivos exportados pelo programa têm)", err=True)
+            raise typer.Exit(FALTA_DADO)
+        projeto = Projeto.model_validate(salvo)
+        saida.write_text(projeto.model_dump_json(indent=2), encoding="utf-8")
+        typer.echo(f"Projeto gravado no arquivo ({len(projeto.quadros)} quadro(s)) salvo em {saida}")
+        return
+    modelo = modelo_da_planilha(planilha)
+    if modelo == "qlf":
+        abas = abas_qlf(planilha)
+        typer.echo(f"Modelo QLF — abas: {', '.join(abas)}; lendo '{aba or abas[0]}'")
+    try:
+        imp = importar_planilha_quadro(planilha, aba=aba, identificacao=quadro)
+    except ErroImportacao as e:
+        typer.echo(str(e), err=True)
+        raise typer.Exit(FALTA_DADO) from e
     typer.echo(relatorio_importacao(imp))
+    if salvo is not None:
+        typer.echo("\nEste arquivo foi exportado pelo programa e guarda o projeto completo: use --gravado para "
+                   "reabri-lo como foi exportado.")
     comp = _ler_json(complemento) if complemento else None
     try:
         projeto = imp.montar_projeto(comp)
@@ -80,7 +106,8 @@ def importar(
 def calcular(
         projeto: Path = typer.Argument(..., exists=True, dir_okay=False, help="Projeto JSON"),
         saida: Path = typer.Option(Path("saidas"), "--saida", "-s", help="Pasta das saídas"),
-        excel: bool = typer.Option(True, help="Quadro de cargas em Excel"),
+        excel: bool = typer.Option(True, help="Quadro de cargas em Excel, com a aba MEMÓRIA DE CÁLCULO"),
+        qlf: bool = typer.Option(True, help="Quadro de cargas no modelo QLF (planilha com fórmulas + auditoria)"),
         pdf: bool = typer.Option(True, help="Memória de cálculo em PDF"),
         unifilar: bool = typer.Option(True, help="Diagrama unifilar (SVG) de cada quadro")):
     """Calcula o projeto e gera as saídas (Excel, PDF, unifilar, lista de materiais)."""
@@ -98,6 +125,15 @@ def calcular(
         from quadros.io.exportar_excel import exportar_excel
         exportar_excel(proj, res, mat, saida / "quadro_de_cargas.xlsx")
         gerados.append("quadro_de_cargas.xlsx")
+    if qlf:
+        from quadros.io.exportar_qlf import ErroExportacao, exportar_qlf
+        try:
+            exp = exportar_qlf(proj, res, saida / "quadro_de_cargas_QLF.xlsx")
+            gerados.append("quadro_de_cargas_QLF.xlsx")
+            for a in exp.avisos:
+                typer.echo(f"modelo QLF: {a}")
+        except ErroExportacao as e:
+            typer.echo(f"modelo QLF não gerado: {e}", err=True)
     if pdf:
         from quadros.relatorio.pdf import exportar_pdf
         exportar_pdf(proj, res, mat, saida / "memoria_de_calculo.pdf")

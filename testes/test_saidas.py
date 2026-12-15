@@ -173,7 +173,9 @@ def test_excel(caso, tmp_path):
     p, r, mat = caso
     caminho = exportar_excel(p, r, mat, tmp_path / "quadro.xlsx")
     wb = openpyxl.load_workbook(caminho)
-    assert wb.sheetnames == ["Resumo", "QGBT", "QD-40", "Mensagens", "Materiais"]
+    assert wb.sheetnames == ["Resumo", "MEMÓRIA DE CÁLCULO", "QGBT", "QD-40", "Mensagens", "Materiais"]
+    sem = openpyxl.load_workbook(exportar_excel(p, r, mat, tmp_path / "sem.xlsx", auditoria=False))
+    assert sem.sheetnames == ["Resumo", "QGBT", "QD-40", "Mensagens", "Materiais"]
     ws = wb["QD-40"]
     cab = [c.value for c in ws[4]]
     for titulo in ("Circuito", "FCA", "FCT", "Disjuntor (A)", "Seção adotada (mm²)", "Critério dominante",

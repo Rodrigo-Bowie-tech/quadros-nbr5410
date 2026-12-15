@@ -78,7 +78,8 @@
       "TRI": "trifolio",
       "JUST": "justapostos_plano",
       "HOR": "espacados_horizontal",
-      "VER": "espacados_vertical"
+      "VER": "espacados_vertical",
+      "MULT": "multipolar"
     }
   },
   "formulas_planilha": {

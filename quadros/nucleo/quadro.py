@@ -36,12 +36,17 @@ def demanda_quadro(quadro: Quadro, cargas: Sequence[CargaCircuito], sistema: Sis
     instalada = sum((c.potencia for c in cargas), Potencias(0.0, 0.0))
     n_reserva = sum(1 for c in cargas if c.reserva_sem_carga)
     fp = instalada.fator_potencia if instalada.aparente_va > 0 else 1.0
-    reserva = Potencias.de_aparente(n_reserva * quadro.reserva_va_por_circuito, fp)
+    s_reserva = quadro.reserva_va_total if quadro.reserva_va_total is not None else (
+        n_reserva * quadro.reserva_va_por_circuito)
+    reserva = Potencias.de_aparente(s_reserva, fp)
     total = instalada + reserva
     fator = quadro.fator_demanda_geral / quadro.fator_diversidade
     demandada = total.escalar(fator)
     avisos = []
-    if n_reserva:
+    if quadro.reserva_va_total is not None:
+        avisos.append(Mensagem(Nivel.INFO, f"carga reserva global de {quadro.reserva_va_total:g} VA informada para o "
+                                           f"quadro, somada com o FP do quadro ({fp:.3f})", "roteiro 6.11"))
+    elif n_reserva:
         avisos.append(Mensagem(Nivel.INFO, f"{n_reserva} circuito(s) reserva × {quadro.reserva_va_por_circuito:g} VA "
                                            f"somados com o FP do quadro ({fp:.3f})", "roteiro 6.11"))
     memoria = {

@@ -31,6 +31,7 @@ ROTULOS: dict[str, str] = {
     "identificacao": "Identificação", "local": "Local", "sistema_tensao": "Sistema (V)",
     "esquema_aterramento": "Esquema de aterramento", "fator_demanda_geral": "Fator de demanda geral",
     "fator_diversidade": "Fator de diversidade", "reserva_va_por_circuito": "Reserva por circuito reserva (VA)",
+    "reserva_va_total": "Carga reserva global (VA)",
     "quadro_montante": "Quadro montante", "queda_acumulada_montante_pct": "Queda a montante (%)",
     # circuito
     "numero": "Nº", "descricao": "Descrição", "polos": "Polos", "fases": "Fases", "tem_neutro": "Neutro",

@@ -288,6 +288,9 @@ class Quadro(Base):
     fator_demanda_geral: float = Field(default=1.0, gt=0, le=1)
     fator_diversidade: float = Field(default=1.0, ge=1, description="Entre grupos de cargas (Anexo A, A.2.4)")
     reserva_va_por_circuito: float = Field(default=1000, ge=0)
+    reserva_va_total: float | None = Field(
+        default=None, ge=0, description="Carga reserva global do quadro (VA), como no rodapé das planilhas; se "
+                                        "informada, substitui n.º de circuitos reserva × reserva por circuito")
     quadro_montante: str | None = Field(default=None, description="Quadro que alimenta este; None = origem")
     queda_acumulada_montante_pct: float | None = Field(
         default=None, ge=0, description="Só para quadro raiz alimentado por instalação fora do projeto")
