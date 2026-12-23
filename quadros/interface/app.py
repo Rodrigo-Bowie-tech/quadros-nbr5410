@@ -96,7 +96,22 @@ def autosalvar() -> None:
         PASTA_AUTOSAVE.mkdir(parents=True, exist_ok=True)
         ARQUIVO_AUTOSAVE.write_text(json.dumps(ss.projeto, ensure_ascii=False, indent=1), encoding="utf-8")
     except OSError:   # pragma: no cover - sem permissão de escrita: a interface segue sem autosalvar
-        pass
+        return
+    if NO_NAVEGADOR:   # pragma: no cover - só no Pyodide
+        gravar_no_navegador()
+
+
+def gravar_no_navegador() -> None:   # pragma: no cover - só no Pyodide
+    """Leva o autosave da memória para o IndexedDB. O stlite faz isso ao fim de cada execução, mas descarta o pedido
+    se outro está em andamento, e assim a última edição se perdia ao recarregar a página."""
+    import pyodide_js
+    from pyodide.ffi import create_once_callable
+
+    def fim(erro=None):
+        if erro:
+            print(f"autosave não gravado no navegador: {erro}")
+
+    pyodide_js.FS.syncfs(False, create_once_callable(fim))
 
 
 def chave(*partes: Any) -> str:

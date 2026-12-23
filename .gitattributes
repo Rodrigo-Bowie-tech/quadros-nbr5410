@@ -1,0 +1,6 @@
+# O service worker confere o SHA-256 de cada arquivo do site: o git não pode trocar o fim de linha deles.
+docs/** -text
+web/*.html text eol=lf
+web/*.js text eol=lf
+web/*.svg text eol=lf
+web/*.webmanifest text eol=lf

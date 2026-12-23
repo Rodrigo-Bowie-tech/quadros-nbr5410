@@ -67,6 +67,11 @@ navegador baixa cerca de 40 MB. No celular, "Adicionar à tela inicial" cria um 
 Diferenças em relação à versão local: a planilha só entra por upload, e o projeto fica salvo no
 próprio navegador.
 
+**Sem internet:** na primeira abertura, com internet, o app se guarda inteiro no aparelho (cerca de 65 MB em disco).
+Espere o aviso "Pronto para usar sem internet"; daí em diante ele abre, calcula, importa e exporta sem rede. Com
+internet, ele procura versão nova a cada abertura, baixa só o que mudou e oferece o botão "Atualizar". Limpar os
+dados do navegador apaga o app guardado **e o projeto salvo**: guarde uma cópia com "Salvar projeto (.json)".
+
 O site fica na pasta `docs/`, que o GitHub Pages publica, e não depende de CDN. Para regenerá-lo:
 
 ```powershell
@@ -77,6 +82,10 @@ python web\hospedar.py <stlite\package> <pyodide>   # só ao trocar a versão do
 `hospedar.py` copia o build do `@stlite/browser` (npm) e os pacotes do Pyodide que o app usa. As versões
 estão em `web/index.html`. O openpyxl e o reportlab, que não fazem parte do Pyodide, ficam em `docs/wheels/`.
 O reportlab fica na série 4, porque a 5 exige um Pillow mais novo que o do Pyodide.
+As dependências do stlite que o Pyodide não tem ficam em `web/wheels/`; o `hospedar.py` as registra no
+`pyodide-lock.json` e avisa se faltar alguma. O uso sem internet é feito por `docs/sw.js`, que o `construir.py` gera de
+`web/sw.js` com o SHA-256 de cada arquivo do site: rode-o depois de qualquer mudança em `docs/`, inclusive depois do
+`hospedar.py`.
 
 ## Uso (linha de comando)
 

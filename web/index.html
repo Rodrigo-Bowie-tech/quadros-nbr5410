@@ -11,16 +11,21 @@
   <style>
     #aviso { font-family: system-ui, sans-serif; max-width: 34rem; margin: 3rem auto; padding: 0 1rem; color: #333; }
     #aviso h1 { font-size: 1.4rem; color: #1f4e79; }
+    #offline { position: fixed; left: 1rem; bottom: 1rem; z-index: 1000000; padding: .5rem .8rem; border-radius: 6px;
+      background: #1f4e79; color: #fff; font: .85rem system-ui, sans-serif; box-shadow: 0 2px 8px #0004; }
+    #offline button { margin-left: .6rem; padding: .25rem .6rem; border: 0; border-radius: 4px; background: #ffc000;
+      color: #222; font: inherit; cursor: pointer; }
   </style>
 </head>
 <body>
   <div id="aviso">
     <h1>⚡ Quadros NBR 5410</h1>
     <p>Carregando o programa no seu navegador. Na primeira vez são baixados cerca de 40 MB e pode levar até um
-      minuto; depois fica mais rápido.</p>
+      minuto; depois o app abre até sem internet.</p>
     <p>Os cálculos rodam no próprio aparelho: nenhum dado do projeto é enviado a servidor.</p>
   </div>
   <div id="root"></div>
+  <div id="offline" role="status" hidden></div>
   <script type="module">
     // tudo servido pelo próprio site (stlite, Pyodide e pacotes): não depende de CDN
     import { mount } from "./stlite/stlite.js";
@@ -55,11 +60,65 @@ runpy.run_path("quadros/interface/app.py", run_name="__main__")
       },
       document.getElementById("root"),
     );
+    // ---- uso sem internet: o service worker (sw.js) guarda o site no aparelho
+    function informar(texto, { botao, acao, some } = {}) {
+      const caixa = document.getElementById("offline");
+      caixa.textContent = texto;
+      if (botao) {
+        const b = document.createElement("button");
+        b.textContent = botao;
+        b.onclick = acao;
+        caixa.append(b);
+      }
+      caixa.hidden = false;
+      clearTimeout(informar.relogio);
+      if (some) informar.relogio = setTimeout(() => { caixa.hidden = true; }, some);
+    }
+    async function prepararOffline() {
+      if (!("serviceWorker" in navigator)) return;
+      const sw = navigator.serviceWorker;
+      const jaTinha = !!sw.controller;
+      let cliquei = false;
+      const oferecer = (novo) => informar("Há uma versão nova do programa.", {
+        botao: "Atualizar", acao: () => { cliquei = true; novo.postMessage("atualizar"); },
+      });
+      const acompanhar = (novo) => novo.addEventListener("statechange", () => {
+        if (novo.state === "installed" && jaTinha) oferecer(novo);
+        else if (novo.state === "activated" && !jaTinha) informar("✓ Pronto para usar sem internet.", { some: 20000 });
+        else if (novo.state === "redundant" && !jaTinha) {
+          informar("Não foi possível guardar o app para uso sem internet. Nova tentativa na próxima abertura.",
+            { some: 12000 });
+        }
+      });
+      sw.addEventListener("message", ({ data }) => {
+        if (data?.tipo === "progresso" && !jaTinha) {
+          informar(`Guardando o app para uso sem internet… ${Math.round(100 * data.feitos / data.total)}%`);
+        }
+      });
+      sw.addEventListener("controllerchange", () => {
+        if (cliquei) location.reload();
+        else if (jaTinha) {
+          informar("O programa foi atualizado em outra aba.", { botao: "Recarregar", acao: () => location.reload() });
+        }
+      });
+      try {
+        const reg = await sw.register("sw.js");
+        if (reg.waiting && jaTinha) oferecer(reg.waiting);
+        if (reg.installing) acompanhar(reg.installing);
+        reg.addEventListener("updatefound", () => acompanhar(reg.installing));
+        // instalado como app: pede que o navegador não apague o programa nem o projeto salvo por falta de espaço
+        if (matchMedia("(display-mode: standalone)").matches) await navigator.storage?.persist?.();
+      } catch (e) {
+        console.warn("uso sem internet indisponível:", e);
+      }
+    }
+
     // some o aviso quando o Streamlit desenha a página
     new MutationObserver((_, obs) => {
       if (document.querySelector("#root [data-testid='stApp'], #root .stApp")) {
         document.getElementById("aviso").remove();
         obs.disconnect();
+        prepararOffline();     // só agora, para não disputar a rede com a abertura do app
       }
     }).observe(document.getElementById("root"), { childList: true, subtree: true });
   </script>
